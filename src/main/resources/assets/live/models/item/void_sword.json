@@ -1,0 +1,10 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "live:item/void_sword"
+  },
+  "loader": "live:cosmic",
+  "cosmic": {
+    "mask": "live:item/void_sword_mask"
+  }
+}

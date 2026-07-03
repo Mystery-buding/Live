@@ -1,0 +1,104 @@
+{
+  "mappings": {
+    "mystery_buding/live/mixin/CosmicAfterLevelMixin": {
+      "renderLevel": "Lnet/minecraft/client/renderer/GameRenderer;m_109089_(FJLcom/mojang/blaze3d/vertex/PoseStack;)V",
+      "Lnet/minecraft/client/renderer/GameRenderer;renderHand:Z": "Lnet/minecraft/client/renderer/GameRenderer;f_109070_:Z"
+    },
+    "mystery_buding/live/mixin/MinecraftMixin": {
+      "Lnet/minecraft/world/item/ItemStack;getMaxStackSize()I": "Lnet/minecraft/world/item/ItemStack;m_41741_()I",
+      "pickBlock": "Lnet/minecraft/client/Minecraft;m_91280_()V"
+    },
+    "mystery_buding/live/mixin/VoidSwordFire": {
+      "serverTick": "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;m_155013_(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;)V"
+    },
+    "mystery_buding/live/mixin/ItemStackMixin": {
+      "getMaxStackSize": "Lnet/minecraft/world/item/ItemStack;m_41741_()I",
+      "save(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;": "Lnet/minecraft/world/item/ItemStack;m_41739_(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;",
+      "Lnet/minecraft/nbt/CompoundTag;putByte(Ljava/lang/String;B)V": "Lnet/minecraft/nbt/CompoundTag;m_128344_(Ljava/lang/String;B)V",
+      "<init>(Lnet/minecraft/nbt/CompoundTag;)V": "Lnet/minecraft/world/item/ItemStack;<init>(Lnet/minecraft/nbt/CompoundTag;)V"
+    },
+    "mystery_buding/live/mixin/FriendlyByteBufMixin": {
+      "readItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/network/FriendlyByteBuf;m_130267_()Lnet/minecraft/world/item/ItemStack;"
+    },
+    "mystery_buding/live/mixin/SlotMixin": {
+      "getMaxStackSize()I": "Lnet/minecraft/world/inventory/Slot;m_6641_()I"
+    },
+    "mystery_buding/live/mixin/VoidSwordNoSlow": {
+      "getBlockSpeedFactor": "Lnet/minecraft/world/entity/Entity;m_6041_()F",
+      "makeStuckInBlock": "Lnet/minecraft/world/entity/Entity;m_7601_(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/Vec3;)V"
+    },
+    "mystery_buding/live/mixin/client/GuiGraphicsMixin": {
+      "renderItemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V": "Lnet/minecraft/client/gui/GuiGraphics;m_280302_(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V"
+    },
+    "mystery_buding/live/mixin/PlayerMixin": {
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+      "attack(Lnet/minecraft/world/entity/Entity;)V": "Lnet/minecraft/world/entity/player/Player;m_5706_(Lnet/minecraft/world/entity/Entity;)V",
+      "hurt": "Lnet/minecraft/world/entity/player/Player;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+      "Lnet/minecraft/world/damagesource/DamageSource;is(Lnet/minecraft/tags/TagKey;)Z": "Lnet/minecraft/world/damagesource/DamageSource;m_269533_(Lnet/minecraft/tags/TagKey;)Z",
+      "resetAttackStrengthTicker": "Lnet/minecraft/world/entity/player/Player;m_36334_()V"
+    },
+    "mystery_buding/live/mixin/CreativeModeInventoryScreenMixin": {
+      "slotClicked": "Lnet/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen;m_6597_(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ClickType;)V",
+      "Lnet/minecraft/world/item/ItemStack;getMaxStackSize()I": "Lnet/minecraft/world/item/ItemStack;m_41741_()I"
+    },
+    "mystery_buding/live/mixin/LivingEntityMixin": {
+      "hurt": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "mystery_buding/live/mixin/MixinItemRenderer": {
+      "render": "Lnet/minecraft/client/renderer/entity/ItemRenderer;m_115143_(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/resources/model/BakedModel;)V"
+    }
+  },
+  "data": {
+    "searge": {
+      "mystery_buding/live/mixin/CosmicAfterLevelMixin": {
+        "renderLevel": "Lnet/minecraft/client/renderer/GameRenderer;m_109089_(FJLcom/mojang/blaze3d/vertex/PoseStack;)V",
+        "Lnet/minecraft/client/renderer/GameRenderer;renderHand:Z": "Lnet/minecraft/client/renderer/GameRenderer;f_109070_:Z"
+      },
+      "mystery_buding/live/mixin/MinecraftMixin": {
+        "Lnet/minecraft/world/item/ItemStack;getMaxStackSize()I": "Lnet/minecraft/world/item/ItemStack;m_41741_()I",
+        "pickBlock": "Lnet/minecraft/client/Minecraft;m_91280_()V"
+      },
+      "mystery_buding/live/mixin/VoidSwordFire": {
+        "serverTick": "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;m_155013_(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;)V"
+      },
+      "mystery_buding/live/mixin/ItemStackMixin": {
+        "getMaxStackSize": "Lnet/minecraft/world/item/ItemStack;m_41741_()I",
+        "save(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;": "Lnet/minecraft/world/item/ItemStack;m_41739_(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;",
+        "Lnet/minecraft/nbt/CompoundTag;putByte(Ljava/lang/String;B)V": "Lnet/minecraft/nbt/CompoundTag;m_128344_(Ljava/lang/String;B)V",
+        "<init>(Lnet/minecraft/nbt/CompoundTag;)V": "Lnet/minecraft/world/item/ItemStack;<init>(Lnet/minecraft/nbt/CompoundTag;)V"
+      },
+      "mystery_buding/live/mixin/FriendlyByteBufMixin": {
+        "readItem()Lnet/minecraft/world/item/ItemStack;": "Lnet/minecraft/network/FriendlyByteBuf;m_130267_()Lnet/minecraft/world/item/ItemStack;"
+      },
+      "mystery_buding/live/mixin/SlotMixin": {
+        "getMaxStackSize()I": "Lnet/minecraft/world/inventory/Slot;m_6641_()I"
+      },
+      "mystery_buding/live/mixin/VoidSwordNoSlow": {
+        "getBlockSpeedFactor": "Lnet/minecraft/world/entity/Entity;m_6041_()F",
+        "makeStuckInBlock": "Lnet/minecraft/world/entity/Entity;m_7601_(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/Vec3;)V"
+      },
+      "mystery_buding/live/mixin/client/GuiGraphicsMixin": {
+        "renderItemDecorations(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V": "Lnet/minecraft/client/gui/GuiGraphics;m_280302_(Lnet/minecraft/client/gui/Font;Lnet/minecraft/world/item/ItemStack;IILjava/lang/String;)V"
+      },
+      "mystery_buding/live/mixin/PlayerMixin": {
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+        "attack(Lnet/minecraft/world/entity/Entity;)V": "Lnet/minecraft/world/entity/player/Player;m_5706_(Lnet/minecraft/world/entity/Entity;)V",
+        "hurt": "Lnet/minecraft/world/entity/player/Player;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+        "Lnet/minecraft/world/damagesource/DamageSource;is(Lnet/minecraft/tags/TagKey;)Z": "Lnet/minecraft/world/damagesource/DamageSource;m_269533_(Lnet/minecraft/tags/TagKey;)Z",
+        "resetAttackStrengthTicker": "Lnet/minecraft/world/entity/player/Player;m_36334_()V"
+      },
+      "mystery_buding/live/mixin/CreativeModeInventoryScreenMixin": {
+        "slotClicked": "Lnet/minecraft/client/gui/screens/inventory/CreativeModeInventoryScreen;m_6597_(Lnet/minecraft/world/inventory/Slot;IILnet/minecraft/world/inventory/ClickType;)V",
+        "Lnet/minecraft/world/item/ItemStack;getMaxStackSize()I": "Lnet/minecraft/world/item/ItemStack;m_41741_()I"
+      },
+      "mystery_buding/live/mixin/LivingEntityMixin": {
+        "hurt": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "mystery_buding/live/mixin/MixinItemRenderer": {
+        "render": "Lnet/minecraft/client/renderer/entity/ItemRenderer;m_115143_(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/resources/model/BakedModel;)V"
+      }
+    }
+  }
+}

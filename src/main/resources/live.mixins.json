@@ -1,0 +1,31 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "mystery_buding.live.mixin",
+  "compatibilityLevel": "JAVA_8",
+  "refmap": "live.refmap.json",
+  "mixins": [
+    "PlayerMixin",
+    "LivingEntityMixin",
+    "VoidSwordFire",
+    "VoidSwordNoSlow",
+    "MixinItemRenderer",
+    "CosmicAfterLevelMixin",
+    "ItemStackMixin",
+    "SlotMixin",
+    "SimpleContainerMixin",
+    "InventoryMixin",
+    "FriendlyByteBufMixin",
+    "CreativeModeInventoryScreenMixin",
+    "MinecraftMixin"
+  ],
+  "client": [
+    "client.GuiGraphicsMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  },
+  "overwrites": {
+    "requireAnnotations": true
+  }
+}

@@ -1,0 +1,84 @@
+package mystery_buding.live.render;
+
+import mystery_buding.live.Live;
+import com.mojang.blaze3d.systems.RenderSystem;
+import com.mojang.blaze3d.vertex.DefaultVertexFormat;
+import com.mojang.blaze3d.vertex.VertexFormat;
+import net.minecraft.client.renderer.RenderStateShard;
+import net.minecraft.client.renderer.RenderType;
+import net.minecraft.resources.ResourceLocation;
+
+public abstract class CosmicRenderType extends RenderType {
+
+    public CosmicRenderType(String pName, VertexFormat pFormat, VertexFormat.Mode pMode, int pBufferSize, boolean pAffectsCrumbling, boolean pSortOnUpload, Runnable pSetupState, Runnable pClearState) {
+        super(pName, pFormat, pMode, pBufferSize, pAffectsCrumbling, pSortOnUpload, pSetupState, pClearState);
+    }
+
+    private static final RenderStateShard.LayeringStateShard SHADER_LAYER_DEPTH_BIAS = new RenderStateShard.LayeringStateShard(
+            "live_shader_layer_depth_bias",
+            () -> {
+                RenderSystem.polygonOffset(-1.0F, -32.0F);
+                RenderSystem.enablePolygonOffset();
+            },
+            () -> {
+                RenderSystem.polygonOffset(0.0F, 0.0F);
+                RenderSystem.disablePolygonOffset();
+            }
+    );
+
+    public static final RenderType COSMIC = RenderType.create(
+            new ResourceLocation(Live.MODID, "cosmic").toString(),
+            DefaultVertexFormat.BLOCK,
+            VertexFormat.Mode.QUADS,
+            2097152,
+            true,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(() -> CosmicShaders.cosmicShader))
+                    .setDepthTestState(LEQUAL_DEPTH_TEST)
+                    .setLightmapState(LIGHTMAP)
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setTextureState(BLOCK_SHEET)
+                    .setLayeringState(SHADER_LAYER_DEPTH_BIAS)
+                    .setOutputState(MAIN_TARGET)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(true)
+    );
+
+    public static final RenderType COSMIC_AFTER_LEVEL = RenderType.create(
+            new ResourceLocation(Live.MODID, "cosmic_after_level").toString(),
+            DefaultVertexFormat.BLOCK,
+            VertexFormat.Mode.QUADS,
+            2097152,
+            true,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(() -> CosmicShaders.cosmicShader))
+                    .setDepthTestState(LEQUAL_DEPTH_TEST)
+                    .setLightmapState(LIGHTMAP)
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setTextureState(BLOCK_SHEET)
+                    .setLayeringState(SHADER_LAYER_DEPTH_BIAS)
+                    .setOutputState(MAIN_TARGET)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(false)
+    );
+
+    public static final RenderType COSMIC_HAND_AFTER_LEVEL = RenderType.create(
+            new ResourceLocation(Live.MODID, "cosmic_hand_after_level").toString(),
+            DefaultVertexFormat.BLOCK,
+            VertexFormat.Mode.QUADS,
+            2097152,
+            true,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(() -> CosmicShaders.cosmicShader))
+                    .setDepthTestState(NO_DEPTH_TEST)
+                    .setLightmapState(LIGHTMAP)
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setTextureState(BLOCK_SHEET)
+                    .setOutputState(MAIN_TARGET)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .createCompositeState(false)
+    );
+}
