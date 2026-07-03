@@ -87,21 +87,27 @@ public abstract class PlayerMixin {
         boolean hurtResult = target.hurt(source, damageAmount);
         if (!hurtResult && isWoodSword) {
             if (target instanceof LivingEntity livingTarget) {
-                float voidDamage = livingTarget.getMaxHealth() < 20.0f ? 9999999.0f : livingTarget.getMaxHealth() * 0.5f;
-                livingTarget.setHealth(livingTarget.getHealth() - voidDamage);
-                livingTarget.invulnerableTime = 0;
-                livingTarget.level().broadcastEntityEvent(livingTarget, (byte) 2);
+                // 建议：直接改血和死亡逻辑最好只在服务端运行以防止客户端出现“幽灵实体”
+                if (!livingTarget.level().isClientSide()) {
+                    float voidDamage = livingTarget.getMaxHealth() < 20.0f ? 9999999.0f : livingTarget.getMaxHealth() * 0.5f;
+                    livingTarget.setHealth(livingTarget.getHealth() - voidDamage);
+                    livingTarget.invulnerableTime = 0;
+                    livingTarget.level().broadcastEntityEvent(livingTarget, (byte) 2);
 
-                //击杀生物获得当前最大经验值的50%经验
-                if (livingTarget.getHealth() <= 0.0F) {
-                    livingTarget.die(source);
-                    int bonusXp = player.getXpNeededForNextLevel() / 2;
-                    if (bonusXp > 0) {
-                        ExperienceOrb.award((ServerLevel) livingTarget.level(), livingTarget.position(), bonusXp);
+                    // 击杀生物获得当前最大经验值的50%经验
+                    if (livingTarget.getHealth() <= 0.0F) {
+                        livingTarget.die(source);
+                        int bonusXp = player.getXpNeededForNextLevel() / 2;
+                        // 修复点：在这里进行类型匹配判断，确保只在 ServerLevel 生成经验球
+                        if (bonusXp > 0 && livingTarget.level() instanceof ServerLevel serverLevel) {
+                            ExperienceOrb.award(serverLevel, livingTarget.position(), bonusXp);
+                        }
                     }
                 }
             } else {
-                target.kill();
+                if (!target.level().isClientSide()) {
+                    target.kill();
+                }
             }
             return true;
         }

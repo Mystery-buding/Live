@@ -35,17 +35,25 @@ public abstract class ItemStackMixin {
         tag.putInt(key, self.getCount());
     }
 
+    @Redirect(
+            method = "<init>(Lnet/minecraft/nbt/CompoundTag;)V",
+            at = @At(
+                    value = "INVOKE",
+                    target = "Lnet/minecraft/nbt/CompoundTag;getByte(Ljava/lang/String;)B"
+            )
+    )
+    private byte live$fakeByteForCount(CompoundTag tag, String key) {
+        return 1;
+    }
+
     @Inject(
             method = "<init>(Lnet/minecraft/nbt/CompoundTag;)V",
             at = @At("RETURN")
     )
     private void live$loadCountAsInt(CompoundTag tag, CallbackInfo ci) {
         ItemStack self = (ItemStack) (Object) this;
-        if (self.is(net.minecraft.world.item.Items.AIR)) {
-            return;
-        }
-        // Tag.TAG_INT = 3
-        if (tag.contains("Count", 3)) {
+
+        if (tag.contains("Count", 99)) {
             self.setCount(tag.getInt("Count"));
         }
     }
