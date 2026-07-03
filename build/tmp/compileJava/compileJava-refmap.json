@@ -13,6 +13,7 @@
     },
     "mystery_buding/live/mixin/ItemStackMixin": {
       "getMaxStackSize": "Lnet/minecraft/world/item/ItemStack;m_41741_()I",
+      "Lnet/minecraft/nbt/CompoundTag;getByte(Ljava/lang/String;)B": "Lnet/minecraft/nbt/CompoundTag;m_128445_(Ljava/lang/String;)B",
       "save(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;": "Lnet/minecraft/world/item/ItemStack;m_41739_(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;",
       "Lnet/minecraft/nbt/CompoundTag;putByte(Ljava/lang/String;B)V": "Lnet/minecraft/nbt/CompoundTag;m_128344_(Ljava/lang/String;B)V",
       "<init>(Lnet/minecraft/nbt/CompoundTag;)V": "Lnet/minecraft/world/item/ItemStack;<init>(Lnet/minecraft/nbt/CompoundTag;)V"
@@ -64,6 +65,7 @@
       },
       "mystery_buding/live/mixin/ItemStackMixin": {
         "getMaxStackSize": "Lnet/minecraft/world/item/ItemStack;m_41741_()I",
+        "Lnet/minecraft/nbt/CompoundTag;getByte(Ljava/lang/String;)B": "Lnet/minecraft/nbt/CompoundTag;m_128445_(Ljava/lang/String;)B",
         "save(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;": "Lnet/minecraft/world/item/ItemStack;m_41739_(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;",
         "Lnet/minecraft/nbt/CompoundTag;putByte(Ljava/lang/String;B)V": "Lnet/minecraft/nbt/CompoundTag;m_128344_(Ljava/lang/String;B)V",
         "<init>(Lnet/minecraft/nbt/CompoundTag;)V": "Lnet/minecraft/world/item/ItemStack;<init>(Lnet/minecraft/nbt/CompoundTag;)V"
