@@ -18,7 +18,6 @@ public abstract class MinecraftMixin {
             require = 0
     )
     private int live$limitPickBlock(ItemStack instance) {
-        // 同样返回物品原始最大堆叠数量
         return instance.getItem().getMaxStackSize();
     }
 }

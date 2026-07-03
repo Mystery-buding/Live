@@ -16,7 +16,7 @@ public class LiveTabs {
                     .icon(() -> Live.VoidSword.get().getDefaultInstance())
                     .title(Component.translatable("creativetab.live_tab"))
                     .displayItems((parameters, output) -> {
-                        output.accept(Live.VoidSword.get()); // 将小木剑放进标签页
+                        output.accept(Live.VoidSword.get());
                     })
                     .build()
     );

@@ -14,7 +14,6 @@ public abstract class ItemStackMixin {
 
     private static final int INFINITE_STACK_SIZE = 2_100_000_000;
 
-    // 必须保留这段代码，否则物品堆叠上限会失效
     @Inject(method = "getMaxStackSize", at = @At("HEAD"), cancellable = true)
     private void live$infiniteStackSize(CallbackInfoReturnable<Integer> cir) {
         ItemStack self = (ItemStack) (Object) this;

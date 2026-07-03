@@ -47,7 +47,7 @@ public abstract class LivingEntityMixin {
                 return;
             }
 
-            // 虚空剑伤害：最大生命值 < 20 直接秒杀（9999999），否则 50% 最大生命值
+            // 判断生命值是否小于20，小于就造成9999999.0f点伤害，否则造成目标生命值的50%伤害
             float voidDamage = target.getMaxHealth() < 20.0f ? 9999999.0f : target.getMaxHealth() * 0.5f;
 
             this.lastHurtByPlayerTime = 100;

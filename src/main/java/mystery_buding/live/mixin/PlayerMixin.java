@@ -87,16 +87,14 @@ public abstract class PlayerMixin {
         boolean hurtResult = target.hurt(source, damageAmount);
         if (!hurtResult && isWoodSword) {
             if (target instanceof LivingEntity livingTarget) {
-                // 生物实体的伤害由 LivingEntityMixin 处理，此处为兜底
-                // 最大生命值 < 20 直接秒杀，否则 50% 最大生命值
                 float voidDamage = livingTarget.getMaxHealth() < 20.0f ? 9999999.0f : livingTarget.getMaxHealth() * 0.5f;
                 livingTarget.setHealth(livingTarget.getHealth() - voidDamage);
                 livingTarget.invulnerableTime = 0;
                 livingTarget.level().broadcastEntityEvent(livingTarget, (byte) 2);
 
+                //击杀生物获得当前最大经验值的50%经验
                 if (livingTarget.getHealth() <= 0.0F) {
                     livingTarget.die(source);
-                    // 虚空剑击杀：额外掉落当前等级升到下一级所需经验一半的经验球
                     int bonusXp = player.getXpNeededForNextLevel() / 2;
                     if (bonusXp > 0) {
                         ExperienceOrb.award((ServerLevel) livingTarget.level(), livingTarget.position(), bonusXp);

@@ -33,7 +33,6 @@ public class InfObsidianRecipe extends CustomRecipe {
                 if (foundLava) return false;
                 foundLava = true;
             } else {
-                // 出现其它物品，不匹配
                 return false;
             }
         }
@@ -55,7 +54,6 @@ public class InfObsidianRecipe extends CustomRecipe {
         return width * height >= 2;
     }
 
-    // 关键：水桶和岩浆桶都不消耗
     @Override
     public NonNullList<ItemStack> getRemainingItems(CraftingContainer container) {
         NonNullList<ItemStack> remaining = NonNullList.withSize(container.getContainerSize(), ItemStack.EMPTY);

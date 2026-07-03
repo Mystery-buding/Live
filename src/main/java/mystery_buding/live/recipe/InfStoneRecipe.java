@@ -60,7 +60,6 @@ public class InfStoneRecipe extends CustomRecipe {
         return width * height >= 3;
     }
 
-    // 关键：所有材料都不消耗
     @Override
     public NonNullList<ItemStack> getRemainingItems(CraftingContainer container) {
         NonNullList<ItemStack> remaining = NonNullList.withSize(container.getContainerSize(), ItemStack.EMPTY);
