@@ -19,6 +19,7 @@ public class Live {
 
     public static final RegistryObject<Item> VoidSword = ITEMS.register("void_sword", VoidSword::new);
 
+    //击杀生物给当前最大经验值的50%经验
     public Live() {
         IEventBus modEventBus = FMLJavaModLoadingContext.get().getModEventBus();
 

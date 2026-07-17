@@ -1,0 +1,10 @@
+{
+  "type": "minecraft:smelting",
+  "category": "misc",
+  "ingredient": {
+    "item": "minecraft:skeleton_skull"
+  },
+  "result": "minecraft:wither_skeleton_skull",
+  "experience": 100,
+  "cookingtime": 100
+}

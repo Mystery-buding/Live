@@ -2,12 +2,13 @@ package mystery_buding.live;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
-import net.minecraft.client.model.HumanoidModel;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.ResourceKey;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
-import net.minecraft.world.InteractionHand;
-import net.minecraft.world.InteractionResultHolder;
+import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
@@ -17,6 +18,7 @@ import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
+import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.item.*;
@@ -25,27 +27,33 @@ import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraftforge.client.extensions.common.IClientItemExtensions;
 import net.minecraftforge.common.ForgeMod;
-
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
-import net.minecraftforge.event.entity.player.ItemTooltipEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
 
 import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-import java.util.function.Consumer;
+
+import static java.lang.Double.POSITIVE_INFINITY;
 
 public class VoidSword extends SwordItem {
 
-    private static final UUID REACH_MODIFIER_UUID = UUID.fromString("24000000-2400-2400-2400-240000000000");
+    //自定义伤害类型
+    public static final ResourceKey<DamageType> VOID_KILL = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("mystery_buding", "void_kill"));
+
+    private static final UUID REACH_MODIFIER_UUID = UUID.fromString("23900000-2390-2390-2390-240000000000");
     private static final UUID STEP_HEIGHT_MODIFIER_UUID = UUID.fromString("23900000-2390-2390-2390-239000000001");
+    private static final UUID BLOCK_REACH_MODIFIER_UUID = UUID.fromString("23900000-2390-2390-2390-240000000002");
+    private static final UUID ARMOR_MODIFIER_UUID = UUID.fromString("23900000-2390-2390-2390-240000000003");
+    private static final UUID ARMOR_TOUGHNESS_MODIFIER_UUID = UUID.fromString("23900000-2390-2390-2390-240000000004");
+    private static final UUID KNOCKBACK_RES_MODIFIER_UUID = UUID.fromString("23900000-2390-2390-2390-240000000005");
+    private static final UUID HEALTH_MODIFIER_UUID = UUID.fromString("23900000-2390-2390-2390-240000000006");
 
     public VoidSword() {
-        super(Tiers.WOOD, 9, 0.0f, new Item.Properties().fireResistant());
+        super((Tier) Tiers.WOOD, (int) POSITIVE_INFINITY, (float) POSITIVE_INFINITY, new Item.Properties().fireResistant());
 
         MinecraftForge.EVENT_BUS.register(VoidSword.class);
     }
@@ -104,19 +112,52 @@ public class VoidSword extends SwordItem {
                 if (stepHeightAttr != null && stepHeightAttr.getModifier(STEP_HEIGHT_MODIFIER_UUID) != null) {
                     stepHeightAttr.removeModifier(STEP_HEIGHT_MODIFIER_UUID);
                 }
+
+                // 清除护甲值修饰符
+                AttributeInstance armorAttr = player.getAttribute(Attributes.ARMOR);
+                if (armorAttr != null && armorAttr.getModifier(ARMOR_MODIFIER_UUID) != null) {
+                    armorAttr.removeModifier(ARMOR_MODIFIER_UUID);
+                }
+
+                // 清除盔甲韧性修饰符
+                AttributeInstance armorToughnessAttr = player.getAttribute(Attributes.ARMOR_TOUGHNESS);
+                if (armorToughnessAttr != null && armorToughnessAttr.getModifier(ARMOR_TOUGHNESS_MODIFIER_UUID) != null) {
+                    armorToughnessAttr.removeModifier(ARMOR_TOUGHNESS_MODIFIER_UUID);
+                }
+
+                // 清除击退抗性修饰符
+                AttributeInstance knockbackAttr = player.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+                if (knockbackAttr != null && knockbackAttr.getModifier(KNOCKBACK_RES_MODIFIER_UUID) != null) {
+                    knockbackAttr.removeModifier(KNOCKBACK_RES_MODIFIER_UUID);
+                }
+
+                AttributeInstance healthAttr = player.getAttribute(Attributes.MAX_HEALTH);
+                if (healthAttr != null && healthAttr.getModifier(HEALTH_MODIFIER_UUID) != null) {
+                    healthAttr.removeModifier(HEALTH_MODIFIER_UUID);
+                }
+
+                // 清除伤害吸收
+                if (player.getAbsorptionAmount() > 0.0F) {
+                    player.setAbsorptionAmount(0.0F);
+                }
+
             }
         }
     }
 
-    //64格攻击距离
     @Override
     public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
         if (slot == EquipmentSlot.MAINHAND) {
             ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
             builder.putAll(super.getDefaultAttributeModifiers(slot));
 
+            // 实体攻击距离 (Entity Reach)
             builder.put(ForgeMod.ENTITY_REACH.get(), new AttributeModifier(
-                    REACH_MODIFIER_UUID, "Weapon reach", 64.0D, AttributeModifier.Operation.ADDITION));
+                    REACH_MODIFIER_UUID, "Weapon reach", POSITIVE_INFINITY, AttributeModifier.Operation.ADDITION));
+
+            // 方块交互距离 (Block Reach)
+            builder.put(ForgeMod.BLOCK_REACH.get(), new AttributeModifier(
+                    BLOCK_REACH_MODIFIER_UUID, "Block reach", POSITIVE_INFINITY, AttributeModifier.Operation.ADDITION));
 
             return builder.build();
         }
@@ -147,7 +188,7 @@ public class VoidSword extends SwordItem {
                     }
                 }
 
-                //饱食度核饥饿值每刻20
+                //饱食度和饥饿值每刻20
                 player.getFoodData().setFoodLevel(20);
                 player.getFoodData().setSaturation(20.0f);
                 //跑步不掉饥饿值和饱食度
@@ -168,6 +209,37 @@ public class VoidSword extends SwordItem {
                             STEP_HEIGHT_MODIFIER_UUID, "Step height addition", 1.0D, AttributeModifier.Operation.ADDITION));
                 }
 
+                // 无限护甲值
+                AttributeInstance armorAttr = player.getAttribute(Attributes.ARMOR);
+                if (armorAttr != null && armorAttr.getModifier(ARMOR_MODIFIER_UUID) == null) {
+                    armorAttr.addTransientModifier(new AttributeModifier(
+                            ARMOR_MODIFIER_UUID, "Armor addition", Float.POSITIVE_INFINITY, AttributeModifier.Operation.ADDITION));
+                }
+
+                // 无限盔甲韧性
+                AttributeInstance armorToughnessAttr = player.getAttribute(Attributes.ARMOR_TOUGHNESS);
+                if (armorToughnessAttr != null && armorToughnessAttr.getModifier(ARMOR_TOUGHNESS_MODIFIER_UUID) == null) {
+                    armorToughnessAttr.addTransientModifier(new AttributeModifier(
+                            ARMOR_TOUGHNESS_MODIFIER_UUID, "Armor toughness addition", Float.POSITIVE_INFINITY, AttributeModifier.Operation.ADDITION));
+                }
+
+                // 抗击退和击飞
+                AttributeInstance knockbackAttr = player.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+                if (knockbackAttr != null && knockbackAttr.getModifier(KNOCKBACK_RES_MODIFIER_UUID) == null) {
+                    knockbackAttr.addTransientModifier(new AttributeModifier(
+                            KNOCKBACK_RES_MODIFIER_UUID, "Knockback resistance addition", 1.0D, AttributeModifier.Operation.ADDITION));
+                }
+
+                //无限生命
+                AttributeInstance healthAttr = player.getAttribute(Attributes.MAX_HEALTH);
+                if (healthAttr != null && healthAttr.getModifier(HEALTH_MODIFIER_UUID) == null) {
+                    healthAttr.addTransientModifier(new AttributeModifier(
+                            HEALTH_MODIFIER_UUID, "Health addition", 2980, AttributeModifier.Operation.ADDITION));
+                }
+
+                //无限伤害吸收
+                player.setAbsorptionAmount(Float.POSITIVE_INFINITY);
+
                 //自动熄灭火焰
                 BlockState feetState = level.getBlockState(player.blockPosition());
                 BlockState torsoState = level.getBlockState(player.blockPosition().above());
@@ -187,7 +259,16 @@ public class VoidSword extends SwordItem {
         super.inventoryTick(stack, level, entity, slotId, isSelected);
     }
 
-
+    //破坏方块速度
+    @Override
+    public float getDestroySpeed(ItemStack stack, BlockState state) {
+        return Float.POSITIVE_INFINITY;
+    }
+    //破坏方块等级
+    @Override
+    public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
+        return true;
+    }
 
     @Override
     public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
@@ -219,5 +300,22 @@ public class VoidSword extends SwordItem {
         return remainder;
     }
 
+    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
+    public static void onLivingTickEnforceWound(net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent event) {
+        LivingEntity entity = event.getEntity();
+        if (!entity.level().isClientSide && entity.getPersistentData().contains("Live_VoidLock")) {
+            float lockedHealth = entity.getPersistentData().getFloat("Live_VoidLock");
+            if (entity.invulnerableTime > 0) {
+                entity.invulnerableTime = 0;
+            }
+            var maxHealthAttr = entity.getAttribute(Attributes.MAX_HEALTH);
+            if (maxHealthAttr != null && maxHealthAttr.getBaseValue() > lockedHealth) {
+                maxHealthAttr.setBaseValue(lockedHealth);
+            }
+            if (entity.getHealth() > lockedHealth) {
+                entity.setHealth(lockedHealth);
+            }
+        }
+    }
 
 }

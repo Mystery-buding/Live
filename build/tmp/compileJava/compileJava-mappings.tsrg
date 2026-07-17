@@ -1,8 +1,8 @@
-mystery_buding/live/mixin/LivingEntityMixin lastHurtByPlayerTime f_20889_
-mystery_buding/live/mixin/LivingEntityMixin lastHurtByPlayer f_20888_
+mystery_buding/live/mixin/LivingEntityMixin DATA_HEALTH_ID f_20961_
 mystery_buding/live/mixin/VoidSwordFire litTime f_58316_
 mystery_buding/live/mixin/VoidSwordFire litDuration f_58317_
 mystery_buding/live/mixin/VoidSwordFire cookingProgress f_58318_
 mystery_buding/live/mixin/VoidSwordFire cookingTotalTime f_58319_
-mystery_buding/live/mixin/LivingEntityMixin dropAllDeathLoot (Lnet/minecraft/world/damagesource/DamageSource;)V m_6668_
-mystery_buding/live/mixin/LivingEntityMixin dropExperience ()V m_21226_
+mystery_buding/live/mixin/DamageSourceMixin getDirectEntity ()Lnet/minecraft/world/entity/Entity; m_7640_
+mystery_buding/live/mixin/LivingEntityMixin getHealth ()F m_21223_
+mystery_buding/live/mixin/LivingEntityMixin die (Lnet/minecraft/world/damagesource/DamageSource;)V m_6667_

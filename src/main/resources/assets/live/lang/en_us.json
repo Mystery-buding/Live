@@ -1,4 +1,6 @@
 {
   "item.live.void_sword": "Void",
-  "creativetab.live_tab": "Live"
+  "creativetab.live_tab": "Live",
+  "death.attack.void_kill": "%1$s was thrown into the void and crushed to death by %2$s",
+  "death.attack.void_kill.item": "%1$s was thrown into the void and crushed to death by %2$s using %3$s"
 }

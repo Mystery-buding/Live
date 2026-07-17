@@ -11,16 +11,9 @@
     "VoidSwordNoSlow",
     "MixinItemRenderer",
     "CosmicAfterLevelMixin",
-    "ItemStackMixin",
-    "SlotMixin",
-    "SimpleContainerMixin",
-    "InventoryMixin",
-    "FriendlyByteBufMixin",
-    "CreativeModeInventoryScreenMixin",
-    "MinecraftMixin"
+    "DamageSourceMixin"
   ],
   "client": [
-    "client.GuiGraphicsMixin"
   ],
   "injectors": {
     "defaultRequire": 1

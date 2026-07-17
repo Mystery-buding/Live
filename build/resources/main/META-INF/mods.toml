@@ -17,7 +17,7 @@ license = "All Rights Reserved"
 # The modid of the mod
 modId = "live" #mandatory
 # The version number of the mod
-version = "0.3.1-forge_47.4.20_1.20.1" #mandatory
+version = "0.3.4-forge_47.4.20_1.20.1" #mandatory
 # A display name for the mod
 displayName = "Live" #mandatory
 # A URL to query for updates for this mod. See the JSON update specification https://docs.minecraftforge.net/en/latest/misc/updatechecker/
