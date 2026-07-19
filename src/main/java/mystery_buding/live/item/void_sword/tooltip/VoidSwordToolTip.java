@@ -1,7 +1,7 @@
-package mystery_buding.live.tooltip;
+package mystery_buding.live.item.void_sword.tooltip;
 
 import com.mojang.datafixers.util.Either;
-import mystery_buding.live.VoidSword;
+import mystery_buding.live.item.void_sword.VoidSword;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;

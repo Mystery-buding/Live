@@ -22,11 +22,10 @@ public class CosmicShaders {
     public static Uniform externalScaleUniform;
     public static Uniform opacityUniform;
     public static Uniform cosmicuvsUniform;
-
     public static boolean cosmicInventoryRender = false;
 
-    public static float[] COSMIC_UVS = new float[48];
-    public static TextureAtlasSprite[] COSMIC_SPRITES = new TextureAtlasSprite[12];
+    public static float[] COSMIC_UVS = new float[40];
+    public static TextureAtlasSprite[] COSMIC_SPRITES = new TextureAtlasSprite[10];
 
     public static void onRegisterShaders(RegisterShadersEvent event) {
         try {

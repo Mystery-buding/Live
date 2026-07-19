@@ -1,8 +1,11 @@
-mystery_buding/live/mixin/LivingEntityMixin DATA_HEALTH_ID f_20961_
+mystery_buding/live/mixin/entity/LivingEntityMixin DATA_HEALTH_ID f_20961_
+mystery_buding/live/mixin/HumanoidModelMixin rightArm f_102811_
+mystery_buding/live/mixin/HumanoidModelMixin leftArm f_102812_
 mystery_buding/live/mixin/VoidSwordFire litTime f_58316_
 mystery_buding/live/mixin/VoidSwordFire litDuration f_58317_
 mystery_buding/live/mixin/VoidSwordFire cookingProgress f_58318_
 mystery_buding/live/mixin/VoidSwordFire cookingTotalTime f_58319_
 mystery_buding/live/mixin/DamageSourceMixin getDirectEntity ()Lnet/minecraft/world/entity/Entity; m_7640_
-mystery_buding/live/mixin/LivingEntityMixin getHealth ()F m_21223_
-mystery_buding/live/mixin/LivingEntityMixin die (Lnet/minecraft/world/damagesource/DamageSource;)V m_6667_
+mystery_buding/live/mixin/entity/LivingEntityMixin getHealth ()F m_21223_
+mystery_buding/live/mixin/entity/LivingEntityMixin die (Lnet/minecraft/world/damagesource/DamageSource;)V m_6667_
+mystery_buding/live/mixin/ItemInHandRendererMixin renderPlayerArm (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IFFLnet/minecraft/world/entity/HumanoidArm;)V m_109346_

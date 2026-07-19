@@ -1,15 +1,20 @@
-package mystery_buding.live;
+package mystery_buding.live.item.void_sword;
 
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
+import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.Registries;
+import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
+import net.minecraft.world.InteractionHand;
+import net.minecraft.world.InteractionResultHolder;
 import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
+import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
@@ -25,13 +30,19 @@ import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
+import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CampfireBlock;
+import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.FluidState;
+import net.minecraft.world.phys.Vec3;
 import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
+import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import org.jetbrains.annotations.NotNull;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -53,7 +64,7 @@ public class VoidSword extends SwordItem {
     private static final UUID HEALTH_MODIFIER_UUID = UUID.fromString("23900000-2390-2390-2390-240000000006");
 
     public VoidSword() {
-        super((Tier) Tiers.WOOD, (int) POSITIVE_INFINITY, (float) POSITIVE_INFINITY, new Item.Properties().fireResistant());
+        super(Tiers.WOOD, (int) POSITIVE_INFINITY, (float) POSITIVE_INFINITY, new Item.Properties().fireResistant());
 
         MinecraftForge.EVENT_BUS.register(VoidSword.class);
     }
@@ -87,66 +98,91 @@ public class VoidSword extends SwordItem {
         }
     }
 
+    //生存破坏-1硬度方块
+    @SubscribeEvent
+    public static void onLeftClickBlock(PlayerInteractEvent.LeftClickBlock event) {
+        Player player = event.getEntity();
+        if (player.getMainHandItem().getItem() instanceof VoidSword) {
+            Level level = event.getLevel();
+            BlockPos pos = event.getPos();
+            BlockState state = level.getBlockState(pos);
+
+            if (!player.isCreative() && state.getDestroySpeed(level, pos) < 0.0F) {
+                if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
+                    boolean removed = level.removeBlock(pos, false);
+                    if (removed) {
+                        state.getBlock().destroy(level, pos, state);
+                        ItemStack blockDrop = new ItemStack(state.getBlock());
+                        if (!blockDrop.isEmpty()) {
+                            Block.popResource(serverLevel, pos, blockDrop);
+                        }
+                    }
+                    event.setCanceled(true);
+                }
+            }
+        }
+    }
+
     @SubscribeEvent
     public static void onPlayerTick(TickEvent.PlayerTickEvent event) {
-        if (event.phase == TickEvent.Phase.END && !event.player.level().isClientSide) {
+        if (event.phase == TickEvent.Phase.END) {
             Player player = event.player;
-
-            boolean VoidSword = false;
+            boolean hasVoidSword = false;
 
             for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
                 if (player.getInventory().getItem(i).getItem() instanceof VoidSword) {
-                    VoidSword = true;
+                    hasVoidSword = true;
                     break;
                 }
             }
 
-            if (!VoidSword) {
-                // 清除夜视
-                if (player.hasEffect(MobEffects.NIGHT_VISION)) {
-                    player.removeEffect(MobEffects.NIGHT_VISION);
-                }
+            if (!player.level().isClientSide) {
+                if (!hasVoidSword) {
+                    // 清除夜视
+                    if (player.hasEffect(MobEffects.NIGHT_VISION)) {
+                        player.removeEffect(MobEffects.NIGHT_VISION);
+                    }
 
-                // 清除台阶高度的属性修饰符
-                AttributeInstance stepHeightAttr = player.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get());
-                if (stepHeightAttr != null && stepHeightAttr.getModifier(STEP_HEIGHT_MODIFIER_UUID) != null) {
-                    stepHeightAttr.removeModifier(STEP_HEIGHT_MODIFIER_UUID);
-                }
+                    // 清除台阶高度的属性修饰符
+                    AttributeInstance stepHeightAttr = player.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get());
+                    if (stepHeightAttr != null && stepHeightAttr.getModifier(STEP_HEIGHT_MODIFIER_UUID) != null) {
+                        stepHeightAttr.removeModifier(STEP_HEIGHT_MODIFIER_UUID);
+                    }
 
-                // 清除护甲值修饰符
-                AttributeInstance armorAttr = player.getAttribute(Attributes.ARMOR);
-                if (armorAttr != null && armorAttr.getModifier(ARMOR_MODIFIER_UUID) != null) {
-                    armorAttr.removeModifier(ARMOR_MODIFIER_UUID);
-                }
+                    // 清除护甲值修饰符
+                    AttributeInstance armorAttr = player.getAttribute(Attributes.ARMOR);
+                    if (armorAttr != null && armorAttr.getModifier(ARMOR_MODIFIER_UUID) != null) {
+                        armorAttr.removeModifier(ARMOR_MODIFIER_UUID);
+                    }
 
-                // 清除盔甲韧性修饰符
-                AttributeInstance armorToughnessAttr = player.getAttribute(Attributes.ARMOR_TOUGHNESS);
-                if (armorToughnessAttr != null && armorToughnessAttr.getModifier(ARMOR_TOUGHNESS_MODIFIER_UUID) != null) {
-                    armorToughnessAttr.removeModifier(ARMOR_TOUGHNESS_MODIFIER_UUID);
-                }
+                    // 清除盔甲韧性修饰符
+                    AttributeInstance armorToughnessAttr = player.getAttribute(Attributes.ARMOR_TOUGHNESS);
+                    if (armorToughnessAttr != null && armorToughnessAttr.getModifier(ARMOR_TOUGHNESS_MODIFIER_UUID) != null) {
+                        armorToughnessAttr.removeModifier(ARMOR_TOUGHNESS_MODIFIER_UUID);
+                    }
 
-                // 清除击退抗性修饰符
-                AttributeInstance knockbackAttr = player.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
-                if (knockbackAttr != null && knockbackAttr.getModifier(KNOCKBACK_RES_MODIFIER_UUID) != null) {
-                    knockbackAttr.removeModifier(KNOCKBACK_RES_MODIFIER_UUID);
-                }
+                    // 清除击退抗性修饰符
+                    AttributeInstance knockbackAttr = player.getAttribute(Attributes.KNOCKBACK_RESISTANCE);
+                    if (knockbackAttr != null && knockbackAttr.getModifier(KNOCKBACK_RES_MODIFIER_UUID) != null) {
+                        knockbackAttr.removeModifier(KNOCKBACK_RES_MODIFIER_UUID);
+                    }
 
-                AttributeInstance healthAttr = player.getAttribute(Attributes.MAX_HEALTH);
-                if (healthAttr != null && healthAttr.getModifier(HEALTH_MODIFIER_UUID) != null) {
-                    healthAttr.removeModifier(HEALTH_MODIFIER_UUID);
-                }
+                    AttributeInstance healthAttr = player.getAttribute(Attributes.MAX_HEALTH);
+                    if (healthAttr != null && healthAttr.getModifier(HEALTH_MODIFIER_UUID) != null) {
+                        healthAttr.removeModifier(HEALTH_MODIFIER_UUID);
+                    }
 
-                // 清除伤害吸收
-                if (player.getAbsorptionAmount() > 0.0F) {
-                    player.setAbsorptionAmount(0.0F);
+                    // 清除伤害吸收
+                    if (player.getAbsorptionAmount() > 0.0F) {
+                        player.setAbsorptionAmount(0.0F);
+                    }
                 }
-
             }
         }
     }
 
     @Override
-    public Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
+    public @NotNull Multimap<Attribute, AttributeModifier> getDefaultAttributeModifiers(EquipmentSlot slot) {
         if (slot == EquipmentSlot.MAINHAND) {
             ImmutableMultimap.Builder<Attribute, AttributeModifier> builder = ImmutableMultimap.builder();
             builder.putAll(super.getDefaultAttributeModifiers(slot));
@@ -171,7 +207,7 @@ public class VoidSword extends SwordItem {
                 // 清除负面效果
                 List<MobEffect> negativeEffects = new ArrayList<>();
                 for (MobEffectInstance instance : player.getActiveEffects()) {
-                    if (!instance.getEffect().isBeneficial()) {
+                    if (instance.getEffect().getCategory() == MobEffectCategory.HARMFUL) {
                         negativeEffects.add(instance.getEffect());
                     }
                 }
@@ -194,9 +230,9 @@ public class VoidSword extends SwordItem {
                 //跑步不掉饥饿值和饱食度
                 player.getFoodData().setExhaustion(0.0f);
 
-                //每刻回复2生命
+                //每刻回复20生命
                 if (player.getHealth() < player.getMaxHealth()) {
-                    player.heal(2.0f);
+                    player.heal(20.0f);
                 }
 
                 //永久夜视
@@ -206,7 +242,7 @@ public class VoidSword extends SwordItem {
                 AttributeInstance stepHeightAttr = player.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get());
                 if (stepHeightAttr != null && stepHeightAttr.getModifier(STEP_HEIGHT_MODIFIER_UUID) == null) {
                     stepHeightAttr.addTransientModifier(new AttributeModifier(
-                            STEP_HEIGHT_MODIFIER_UUID, "Step height addition", 1.0D, AttributeModifier.Operation.ADDITION));
+                            STEP_HEIGHT_MODIFIER_UUID, "Step height addition", 5.0D, AttributeModifier.Operation.ADDITION));
                 }
 
                 // 无限护甲值
@@ -259,6 +295,31 @@ public class VoidSword extends SwordItem {
         super.inventoryTick(stack, level, entity, slotId, isSelected);
     }
 
+    @Override
+    public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
+        ItemStack stack = player.getItemInHand(hand);
+        if (!player.getCooldowns().isOnCooldown(this)) {
+            if (!level.isClientSide) {
+                Vec3 look = player.getLookAngle();
+                player.setDeltaMovement(look.scale(2.5D));
+                player.hurtMarked = true;
+                player.getCooldowns().addCooldown(this, 0);
+            }
+            player.startUsingItem(hand);
+        }
+        return InteractionResultHolder.consume(stack);
+    }
+
+    @Override
+    public int getUseDuration(ItemStack stack) {
+        return 72000;
+    }
+
+    @Override
+    public UseAnim getUseAnimation(ItemStack stack) {
+        return UseAnim.BLOCK;
+    }
+
     //破坏方块速度
     @Override
     public float getDestroySpeed(ItemStack stack, BlockState state) {
@@ -268,6 +329,47 @@ public class VoidSword extends SwordItem {
     @Override
     public boolean isCorrectToolForDrops(ItemStack stack, BlockState state) {
         return true;
+    }
+
+    //创造破坏方块
+    @Override
+    public boolean canAttackBlock(BlockState state, Level level, BlockPos pos, Player player) {
+        return true;
+    }
+
+    //破坏方块判定
+    @Override
+    public boolean onBlockStartBreak(ItemStack stack, BlockPos pos, Player player) {
+        Level level = player.level();
+        BlockState state = level.getBlockState(pos);
+
+        if (state.isAir()) {
+            return false;
+        }
+
+        float destroySpeed = state.getDestroySpeed(level, pos);
+        boolean unbreakable = destroySpeed < 0.0F;
+        boolean creative = player.getAbilities().instabuild;
+
+        if (unbreakable || creative) {
+            if (!level.isClientSide && level instanceof ServerLevel serverLevel) {
+                BlockEntity be = level.getBlockEntity(pos);
+                boolean removed = level.removeBlock(pos, false);
+                if (removed) {
+                    state.getBlock().destroy(level, pos, state);
+                    if (unbreakable) {
+                        ItemStack blockDrop = new ItemStack(state.getBlock());
+                        if (!blockDrop.isEmpty()) {
+                            Block.popResource(serverLevel, pos, blockDrop);
+                        }
+                    } else {
+                        state.getBlock().playerDestroy(serverLevel, player, pos, state, be, stack);
+                    }
+                }
+            }
+            return true;
+        }
+        return false;
     }
 
     @Override

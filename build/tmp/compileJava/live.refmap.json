@@ -1,8 +1,15 @@
 {
   "mappings": {
-    "mystery_buding/live/mixin/CosmicAfterLevelMixin": {
-      "renderLevel": "Lnet/minecraft/client/renderer/GameRenderer;m_109089_(FJLcom/mojang/blaze3d/vertex/PoseStack;)V",
-      "Lnet/minecraft/client/renderer/GameRenderer;renderHand:Z": "Lnet/minecraft/client/renderer/GameRenderer;f_109070_:Z"
+    "mystery_buding/live/mixin/entity/PlayerMixin": {
+      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+      "Lnet/minecraft/world/entity/Entity;skipAttackInteraction(Lnet/minecraft/world/entity/Entity;)Z": "Lnet/minecraft/world/entity/Entity;m_7313_(Lnet/minecraft/world/entity/Entity;)Z",
+      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+      "Lnet/minecraft/world/entity/Entity;isAttackable()Z": "Lnet/minecraft/world/entity/Entity;m_6097_()Z",
+      "attack(Lnet/minecraft/world/entity/Entity;)V": "Lnet/minecraft/world/entity/player/Player;m_5706_(Lnet/minecraft/world/entity/Entity;)V",
+      "resetAttackStrengthTicker": "Lnet/minecraft/world/entity/player/Player;m_36334_()V"
+    },
+    "mystery_buding/live/mixin/HumanoidModelMixin": {
+      "setupAnim": "Lnet/minecraft/client/model/HumanoidModel;m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V"
     },
     "mystery_buding/live/mixin/VoidSwordFire": {
       "serverTick": "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;m_155013_(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;)V"
@@ -14,17 +21,16 @@
       "getBlockSpeedFactor": "Lnet/minecraft/world/entity/Entity;m_6041_()F",
       "makeStuckInBlock": "Lnet/minecraft/world/entity/Entity;m_7601_(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/Vec3;)V"
     },
-    "mystery_buding/live/mixin/PlayerMixin": {
-      "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
-      "Lnet/minecraft/world/entity/Entity;skipAttackInteraction(Lnet/minecraft/world/entity/Entity;)Z": "Lnet/minecraft/world/entity/Entity;m_7313_(Lnet/minecraft/world/entity/Entity;)Z",
-      "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
-      "Lnet/minecraft/world/entity/Entity;isAttackable()Z": "Lnet/minecraft/world/entity/Entity;m_6097_()Z",
-      "attack(Lnet/minecraft/world/entity/Entity;)V": "Lnet/minecraft/world/entity/player/Player;m_5706_(Lnet/minecraft/world/entity/Entity;)V",
-      "resetAttackStrengthTicker": "Lnet/minecraft/world/entity/player/Player;m_36334_()V"
+    "mystery_buding/live/mixin/ItemInHandRendererMixin": {
+      "renderArmWithItem": "Lnet/minecraft/client/renderer/ItemInHandRenderer;m_109371_(Lnet/minecraft/client/player/AbstractClientPlayer;FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
     },
-    "mystery_buding/live/mixin/LivingEntityMixin": {
+    "mystery_buding/live/mixin/entity/LivingEntityMixin": {
       "tick": "Lnet/minecraft/world/entity/LivingEntity;m_8119_()V",
       "hurt": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+    },
+    "mystery_buding/live/mixin/cosmic/CosmicAfterLevelMixin": {
+      "renderLevel": "Lnet/minecraft/client/renderer/GameRenderer;m_109089_(FJLcom/mojang/blaze3d/vertex/PoseStack;)V",
+      "Lnet/minecraft/client/renderer/GameRenderer;renderHand:Z": "Lnet/minecraft/client/renderer/GameRenderer;f_109070_:Z"
     },
     "mystery_buding/live/mixin/MixinItemRenderer": {
       "render": "Lnet/minecraft/client/renderer/entity/ItemRenderer;m_115143_(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/resources/model/BakedModel;)V"
@@ -32,9 +38,16 @@
   },
   "data": {
     "searge": {
-      "mystery_buding/live/mixin/CosmicAfterLevelMixin": {
-        "renderLevel": "Lnet/minecraft/client/renderer/GameRenderer;m_109089_(FJLcom/mojang/blaze3d/vertex/PoseStack;)V",
-        "Lnet/minecraft/client/renderer/GameRenderer;renderHand:Z": "Lnet/minecraft/client/renderer/GameRenderer;f_109070_:Z"
+      "mystery_buding/live/mixin/entity/PlayerMixin": {
+        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+        "Lnet/minecraft/world/entity/Entity;skipAttackInteraction(Lnet/minecraft/world/entity/Entity;)Z": "Lnet/minecraft/world/entity/Entity;m_7313_(Lnet/minecraft/world/entity/Entity;)Z",
+        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
+        "Lnet/minecraft/world/entity/Entity;isAttackable()Z": "Lnet/minecraft/world/entity/Entity;m_6097_()Z",
+        "attack(Lnet/minecraft/world/entity/Entity;)V": "Lnet/minecraft/world/entity/player/Player;m_5706_(Lnet/minecraft/world/entity/Entity;)V",
+        "resetAttackStrengthTicker": "Lnet/minecraft/world/entity/player/Player;m_36334_()V"
+      },
+      "mystery_buding/live/mixin/HumanoidModelMixin": {
+        "setupAnim": "Lnet/minecraft/client/model/HumanoidModel;m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V"
       },
       "mystery_buding/live/mixin/VoidSwordFire": {
         "serverTick": "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;m_155013_(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;)V"
@@ -46,17 +59,16 @@
         "getBlockSpeedFactor": "Lnet/minecraft/world/entity/Entity;m_6041_()F",
         "makeStuckInBlock": "Lnet/minecraft/world/entity/Entity;m_7601_(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/phys/Vec3;)V"
       },
-      "mystery_buding/live/mixin/PlayerMixin": {
-        "Lnet/minecraft/world/entity/Entity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/Entity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
-        "Lnet/minecraft/world/entity/Entity;skipAttackInteraction(Lnet/minecraft/world/entity/Entity;)Z": "Lnet/minecraft/world/entity/Entity;m_7313_(Lnet/minecraft/world/entity/Entity;)Z",
-        "Lnet/minecraft/world/entity/LivingEntity;hurt(Lnet/minecraft/world/damagesource/DamageSource;F)Z": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z",
-        "Lnet/minecraft/world/entity/Entity;isAttackable()Z": "Lnet/minecraft/world/entity/Entity;m_6097_()Z",
-        "attack(Lnet/minecraft/world/entity/Entity;)V": "Lnet/minecraft/world/entity/player/Player;m_5706_(Lnet/minecraft/world/entity/Entity;)V",
-        "resetAttackStrengthTicker": "Lnet/minecraft/world/entity/player/Player;m_36334_()V"
+      "mystery_buding/live/mixin/ItemInHandRendererMixin": {
+        "renderArmWithItem": "Lnet/minecraft/client/renderer/ItemInHandRenderer;m_109371_(Lnet/minecraft/client/player/AbstractClientPlayer;FFLnet/minecraft/world/InteractionHand;FLnet/minecraft/world/item/ItemStack;FLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V"
       },
-      "mystery_buding/live/mixin/LivingEntityMixin": {
+      "mystery_buding/live/mixin/entity/LivingEntityMixin": {
         "tick": "Lnet/minecraft/world/entity/LivingEntity;m_8119_()V",
         "hurt": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
+      },
+      "mystery_buding/live/mixin/cosmic/CosmicAfterLevelMixin": {
+        "renderLevel": "Lnet/minecraft/client/renderer/GameRenderer;m_109089_(FJLcom/mojang/blaze3d/vertex/PoseStack;)V",
+        "Lnet/minecraft/client/renderer/GameRenderer;renderHand:Z": "Lnet/minecraft/client/renderer/GameRenderer;f_109070_:Z"
       },
       "mystery_buding/live/mixin/MixinItemRenderer": {
         "render": "Lnet/minecraft/client/renderer/entity/ItemRenderer;m_115143_(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/resources/model/BakedModel;)V"

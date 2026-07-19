@@ -1,6 +1,7 @@
-package mystery_buding.live.mixin;
+package mystery_buding.live.mixin.entity;
 
-import mystery_buding.live.VoidSword;
+import mystery_buding.live.item.void_sword.VoidSword;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.world.damagesource.DamageSource;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
@@ -14,6 +15,15 @@ import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 @Mixin(Player.class)
 public abstract class PlayerMixin {
+
+    private static DamageSource live$voidDamage(Player player, LivingEntity target) {
+        return new DamageSource(
+                target.level().registryAccess()
+                        .registryOrThrow(Registries.DAMAGE_TYPE)
+                        .getHolderOrThrow(VoidSword.VOID_KILL),
+                player
+        );
+    }
 
     @Inject(method = "resetAttackStrengthTicker", at = @At("HEAD"), cancellable = true)
     private void live$cancelWoodSwordCooldown(CallbackInfo ci) {
@@ -86,7 +96,9 @@ public abstract class PlayerMixin {
             livingTarget.hurtMarked = true;
 
             if (newHealth <= 0.0F) {
-                livingTarget.die(player.damageSources().playerAttack(player));
+                DamageSource voidSrc = live$voidDamage(player, livingTarget);
+                livingTarget.getCombatTracker().recordDamage(voidSrc, voidDamage);
+                livingTarget.die(voidSrc);
                 livingTarget.deathTime = 19;
                 int customExp = Math.max(1, player.getXpNeededForNextLevel() / 2);
                 livingTarget.level().addFreshEntity(new net.minecraft.world.entity.ExperienceOrb(
@@ -130,7 +142,9 @@ public abstract class PlayerMixin {
             instance.hurtMarked = true;
 
             if (newHealth <= 0.0F) {
-                instance.die(player.damageSources().playerAttack(player));
+                DamageSource voidSrc = live$voidDamage(player, instance);
+                instance.getCombatTracker().recordDamage(voidSrc, voidDamage);
+                instance.die(voidSrc);
                 instance.deathTime = 19;
                 int customExp = Math.max(1, player.getXpNeededForNextLevel() / 2);
                 instance.level().addFreshEntity(new net.minecraft.world.entity.ExperienceOrb(

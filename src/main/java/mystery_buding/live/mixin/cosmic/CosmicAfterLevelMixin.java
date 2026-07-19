@@ -1,4 +1,4 @@
-package mystery_buding.live.mixin;
+package mystery_buding.live.mixin.cosmic;
 
 import com.mojang.blaze3d.vertex.PoseStack;
 import mystery_buding.live.client.compat.oculus.CosmicItemLateRenderQueue;

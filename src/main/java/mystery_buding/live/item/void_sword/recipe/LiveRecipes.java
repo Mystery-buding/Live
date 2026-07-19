@@ -1,5 +1,6 @@
-package mystery_buding.live.recipe;
+package mystery_buding.live.item.void_sword.recipe;
 
+import mystery_buding.live.item.void_sword.void_copy.DuplicationRecipe;
 import net.minecraft.world.item.crafting.RecipeSerializer;
 import net.minecraft.world.item.crafting.SimpleCraftingRecipeSerializer;
 import net.minecraftforge.eventbus.api.IEventBus;

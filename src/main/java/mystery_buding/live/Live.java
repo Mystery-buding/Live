@@ -1,6 +1,6 @@
 package mystery_buding.live;
 
-import mystery_buding.live.recipe.LiveRecipes;
+import mystery_buding.live.item.void_sword.recipe.LiveRecipes;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -17,7 +17,7 @@ public class Live {
 
     public static final DeferredRegister<Item> ITEMS = DeferredRegister.create(ForgeRegistries.ITEMS, MODID);
 
-    public static final RegistryObject<Item> VoidSword = ITEMS.register("void_sword", VoidSword::new);
+    public static final RegistryObject<Item> VoidSword = ITEMS.register("void_sword", mystery_buding.live.item.void_sword.VoidSword::new);
 
     //击杀生物给当前最大经验值的50%经验
     public Live() {

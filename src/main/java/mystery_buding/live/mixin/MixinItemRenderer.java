@@ -1,6 +1,7 @@
 package mystery_buding.live.mixin;
 
 import mystery_buding.live.client.cosmic.BakedModelRendererBase;
+import mystery_buding.live.client.cosmic.VoidGlitchRenderer;
 import com.mojang.blaze3d.vertex.PoseStack;
 import net.minecraft.client.renderer.MultiBufferSource;
 import net.minecraft.client.renderer.entity.ItemRenderer;
@@ -21,7 +22,11 @@ public abstract class MixinItemRenderer {
             poseStack.pushPose();
             model = net.minecraftforge.client.ForgeHooksClient.handleCameraTransforms(poseStack, model, context, leftHand);
             poseStack.translate(-0.5F, -0.5F, -0.5F);
+
+            VoidGlitchRenderer.applyGlitch(poseStack, stack, context);
+
             renderer.render(stack, context, leftHand, poseStack, multiBufferSource, packedLight, packedOverlay, model);
+
             poseStack.popPose();
         }
     }

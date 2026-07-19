@@ -14,11 +14,17 @@ import net.minecraft.client.renderer.RenderType;
 import net.minecraft.client.renderer.entity.ItemRenderer;
 import net.minecraft.client.renderer.texture.TextureAtlas;
 import net.minecraft.client.renderer.texture.TextureAtlasSprite;
+import net.minecraft.client.renderer.block.model.BakedQuad;
 import net.minecraft.client.resources.model.BakedModel;
+import net.minecraft.core.Direction;
+import net.minecraft.util.RandomSource;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.inventory.InventoryMenu;
 import net.minecraft.world.item.ItemDisplayContext;
 import net.minecraft.world.item.ItemStack;
+
+import java.util.List;
+import java.util.function.Function;
 
 public class BakedModelCosmic extends BakedModelRendererBase {
 
@@ -35,9 +41,16 @@ public class BakedModelCosmic extends BakedModelRendererBase {
         ItemRenderer itemRenderer = mc.getItemRenderer();
         TextureAtlas blockAtlas = mc.getModelManager().getAtlas(InventoryMenu.BLOCK_ATLAS);
 
+        Function<BakedQuad, Integer> colorizer = VoidGlitchRenderer.getColorizer(stack);
+
         for (BakedModel pass : model.getRenderPasses(stack, true)) {
             for (RenderType renderType : pass.getRenderTypes(stack, true)) {
-                itemRenderer.renderModelLists(pass, stack, packedLight, packedOverlay, poseStack, multiBufferSource.getBuffer(renderType));
+                VertexConsumer consumer = multiBufferSource.getBuffer(renderType);
+                if (colorizer != null) {
+                    renderModelWithColorizer(pass, poseStack, consumer, packedLight, packedOverlay, colorizer);
+                } else {
+                    itemRenderer.renderModelLists(pass, stack, packedLight, packedOverlay, poseStack, consumer);
+                }
             }
         }
 
@@ -103,5 +116,33 @@ public class BakedModelCosmic extends BakedModelRendererBase {
     private static RenderType lateRenderType(ItemDisplayContext context) {
         boolean firstPerson = context == ItemDisplayContext.FIRST_PERSON_LEFT_HAND || context == ItemDisplayContext.FIRST_PERSON_RIGHT_HAND;
         return firstPerson ? CosmicRenderType.COSMIC_HAND_AFTER_LEVEL : CosmicRenderType.COSMIC_AFTER_LEVEL;
+    }
+
+    private static final RandomSource GLITCH_QUAD_RANDOM = RandomSource.create();
+
+    private static void renderModelWithColorizer(BakedModel model, PoseStack poseStack, VertexConsumer consumer,
+                                                 int packedLight, int packedOverlay, Function<BakedQuad, Integer> colorizer) {
+        PoseStack.Pose pose = poseStack.last();
+        for (Direction face : Direction.values()) {
+            GLITCH_QUAD_RANDOM.setSeed(42);
+            renderQuadsWithColorizer(pose, consumer, model.getQuads(null, face, GLITCH_QUAD_RANDOM),
+                    packedLight, packedOverlay, colorizer);
+        }
+        // 无方向 quads（cullface 不剔除的面）
+        GLITCH_QUAD_RANDOM.setSeed(42);
+        renderQuadsWithColorizer(pose, consumer, model.getQuads(null, null, GLITCH_QUAD_RANDOM),
+                packedLight, packedOverlay, colorizer);
+    }
+
+    private static void renderQuadsWithColorizer(PoseStack.Pose pose, VertexConsumer consumer, List<BakedQuad> quads,
+                                                 int packedLight, int packedOverlay, Function<BakedQuad, Integer> colorizer) {
+        for (BakedQuad quad : quads) {
+            int color = colorizer.apply(quad);
+            float r = ((color >> 16) & 0xFF) / 255f;
+            float g = ((color >> 8) & 0xFF) / 255f;
+            float b = (color & 0xFF) / 255f;
+            float a = ((color >> 24) & 0xFF) / 255f;
+            consumer.putBulkData(pose, quad, r, g, b, a, packedLight, packedOverlay, true);
+        }
     }
 }

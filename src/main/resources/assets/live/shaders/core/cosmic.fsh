@@ -4,7 +4,7 @@
 
 #moj_import <fog.glsl>
 
-const int cosmiccount = 12;
+const int cosmiccount = 10;
 const int cosmicoutof = 101;
 const float lightmix = 0.2f;
 uniform sampler2D Sampler0;
@@ -44,7 +44,7 @@ mat4 rotationMatrix(vec3 axis, float angle)
 }
 
 vec3 getNebulaColor(float seed, float time) {
-    float colorPhase = mod(seed + time * 0.0005, 1.0);
+    float colorPhase = mod(seed + time * 0.5, 1.0);
     //  修改：将基础星云颜色调暗 50 倍以创建“五彩斑斓的黑”
     vec3 color1 = vec3(0.80, 0.20, 0.90) * 0.02;
     vec3 color2 = vec3(0.10, 0.60, 1.00) * 0.02;

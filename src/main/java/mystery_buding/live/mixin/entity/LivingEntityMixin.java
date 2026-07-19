@@ -1,11 +1,10 @@
-package mystery_buding.live.mixin;
+package mystery_buding.live.mixin.entity;
 
-import mystery_buding.live.VoidSword;
+import mystery_buding.live.item.void_sword.VoidSword;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.network.syncher.EntityDataAccessor;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.world.damagesource.DamageSource;
-import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import org.spongepowered.asm.mixin.Final;

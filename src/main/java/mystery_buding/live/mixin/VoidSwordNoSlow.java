@@ -1,6 +1,6 @@
 package mystery_buding.live.mixin;
 
-import mystery_buding.live.VoidSword;
+import mystery_buding.live.item.void_sword.VoidSword;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.block.state.BlockState;

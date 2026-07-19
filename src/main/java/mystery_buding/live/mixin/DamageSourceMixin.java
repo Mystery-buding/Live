@@ -1,6 +1,6 @@
 package mystery_buding.live.mixin;
 
-import mystery_buding.live.VoidSword;
+import mystery_buding.live.item.void_sword.VoidSword;
 import net.minecraft.tags.DamageTypeTags;
 import net.minecraft.tags.TagKey;
 import net.minecraft.world.damagesource.DamageSource;
@@ -25,11 +25,11 @@ public abstract class DamageSourceMixin {
 
         if (attacker instanceof Player player && player.getMainHandItem().getItem() instanceof VoidSword) {
 
-            if (tagKey == DamageTypeTags.BYPASSES_INVULNERABILITY || // 无视无敌 (破创造、破无敌帧)
-                    tagKey == DamageTypeTags.BYPASSES_ARMOR ||           // 无视护甲 (真伤)
-                    tagKey == DamageTypeTags.BYPASSES_SHIELD ||          // 无视盾牌 (格挡无效)
-                    tagKey == DamageTypeTags.BYPASSES_ENCHANTMENTS ||    // 无视附魔 (破保护、火焰保护等)
-                    tagKey == DamageTypeTags.BYPASSES_EFFECTS            // 无视魔法效果 (破抗性提升药水)
+            if (tagKey == DamageTypeTags.BYPASSES_INVULNERABILITY ||     // 无视无敌
+                    tagKey == DamageTypeTags.BYPASSES_ARMOR ||           // 无视护甲
+                    tagKey == DamageTypeTags.BYPASSES_SHIELD ||          // 无视盾牌
+                    tagKey == DamageTypeTags.BYPASSES_ENCHANTMENTS ||    // 无视附魔
+                    tagKey == DamageTypeTags.BYPASSES_EFFECTS            // 无视魔法效果
             ) {
                 cir.setReturnValue(true);
             }

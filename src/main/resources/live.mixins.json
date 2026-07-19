@@ -5,15 +5,17 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "live.refmap.json",
   "mixins": [
-    "PlayerMixin",
-    "LivingEntityMixin",
+    "entity.PlayerMixin",
+    "entity.LivingEntityMixin",
     "VoidSwordFire",
     "VoidSwordNoSlow",
     "MixinItemRenderer",
-    "CosmicAfterLevelMixin",
+    "ItemInHandRendererMixin",
+    "cosmic.CosmicAfterLevelMixin",
     "DamageSourceMixin"
   ],
   "client": [
+    "HumanoidModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1
