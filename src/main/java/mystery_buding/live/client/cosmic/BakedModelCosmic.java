@@ -2,6 +2,9 @@ package mystery_buding.live.client.cosmic;
 
 import mystery_buding.live.client.compat.oculus.CosmicItemLateRenderQueue;
 import mystery_buding.live.client.compat.oculus.ItemShaderModCompat;
+import mystery_buding.live.client.itemoutline.ItemOutlineDispatcher;
+import mystery_buding.live.client.itemoutline.ItemOutlinePostProcessor;
+import mystery_buding.live.client.itemoutline.ItemRenderCompatibilityContext;
 import mystery_buding.live.render.CosmicRenderType;
 import mystery_buding.live.render.CosmicRenderUtils;
 import mystery_buding.live.render.CosmicShaders;
@@ -41,31 +44,39 @@ public class BakedModelCosmic extends BakedModelRendererBase {
         ItemRenderer itemRenderer = mc.getItemRenderer();
         TextureAtlas blockAtlas = mc.getModelManager().getAtlas(InventoryMenu.BLOCK_ATLAS);
 
-        Function<BakedQuad, Integer> colorizer = VoidGlitchRenderer.getColorizer(stack);
+        ItemRenderCompatibilityContext.beginItemRender(context);
+        try {
+            ItemOutlineDispatcher.renderIfNeeded(itemRenderer, stack, context, poseStack, model);
 
-        for (BakedModel pass : model.getRenderPasses(stack, true)) {
-            for (RenderType renderType : pass.getRenderTypes(stack, true)) {
-                VertexConsumer consumer = multiBufferSource.getBuffer(renderType);
-                if (colorizer != null) {
-                    renderModelWithColorizer(pass, poseStack, consumer, packedLight, packedOverlay, colorizer);
-                } else {
-                    itemRenderer.renderModelLists(pass, stack, packedLight, packedOverlay, poseStack, consumer);
+            Function<BakedQuad, Integer> colorizer = VoidGlitchRenderer.getColorizer(stack);
+
+            for (BakedModel pass : model.getRenderPasses(stack, true)) {
+                for (RenderType renderType : pass.getRenderTypes(stack, true)) {
+                    VertexConsumer consumer = multiBufferSource.getBuffer(renderType);
+                    if (colorizer != null) {
+                        renderModelWithColorizer(pass, poseStack, consumer, packedLight, packedOverlay, colorizer);
+                    } else {
+                        itemRenderer.renderModelLists(pass, stack, packedLight, packedOverlay, poseStack, consumer);
+                    }
                 }
             }
-        }
 
-        if (multiBufferSource instanceof MultiBufferSource.BufferSource bufferSource) {
-            bufferSource.endBatch();
-        }
-
-        if (!CosmicShaders.cosmicInventoryRender && ItemShaderModCompat.shouldDeferItemShaderLayer(context)) {
-            if (CosmicShaders.cosmicShader != null) {
-                CosmicItemLateRenderQueue.enqueue(this, stack, context, poseStack, packedLight, packedOverlay, model);
+            if (multiBufferSource instanceof MultiBufferSource.BufferSource bufferSource) {
+                bufferSource.endBatch();
             }
-            return;
-        }
 
-        renderShaderLayer(stack, context, poseStack, multiBufferSource, packedLight, packedOverlay, model, false);
+            if (!CosmicShaders.cosmicInventoryRender && ItemShaderModCompat.shouldDeferItemShaderLayer(context)) {
+                if (CosmicShaders.cosmicShader != null) {
+                    CosmicItemLateRenderQueue.enqueue(this, stack, context, poseStack, packedLight, packedOverlay, model);
+                }
+                return;
+            }
+
+            renderShaderLayer(stack, context, poseStack, multiBufferSource, packedLight, packedOverlay, model, false);
+        } finally {
+            ItemOutlinePostProcessor.compositeItemMaskIfActive(context);
+            ItemRenderCompatibilityContext.endItemRender();
+        }
     }
 
     public void renderShaderLayer(ItemStack stack, ItemDisplayContext context, PoseStack poseStack, MultiBufferSource multiBufferSource, int packedLight, int packedOverlay, BakedModel model, boolean lateRender) {
@@ -128,7 +139,6 @@ public class BakedModelCosmic extends BakedModelRendererBase {
             renderQuadsWithColorizer(pose, consumer, model.getQuads(null, face, GLITCH_QUAD_RANDOM),
                     packedLight, packedOverlay, colorizer);
         }
-        // 无方向 quads（cullface 不剔除的面）
         GLITCH_QUAD_RANDOM.setSeed(42);
         renderQuadsWithColorizer(pose, consumer, model.getQuads(null, null, GLITCH_QUAD_RANDOM),
                 packedLight, packedOverlay, colorizer);

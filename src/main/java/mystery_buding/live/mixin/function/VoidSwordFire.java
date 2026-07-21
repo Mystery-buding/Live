@@ -1,4 +1,4 @@
-package mystery_buding.live.mixin;
+package mystery_buding.live.mixin.function;
 
 import mystery_buding.live.item.void_sword.VoidSword;
 import net.minecraft.core.BlockPos;
@@ -13,13 +13,14 @@ import org.spongepowered.asm.mixin.injection.At;
 import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
+//空虚快速燃烧
 @Mixin(AbstractFurnaceBlockEntity.class)
 public abstract class VoidSwordFire {
 
-    @Shadow int litTime;           // 炉子当前的残余燃烧时间
-    @Shadow int litDuration;       // 这堆火的总燃烧时间上限
-    @Shadow int cookingProgress;   // 当前物品的烧炼进度
-    @Shadow int cookingTotalTime;  // 烧完当前物品所需的总时间
+    @Shadow int litTime;
+    @Shadow int litDuration;
+    @Shadow int cookingProgress;
+    @Shadow int cookingTotalTime;
 
     @Inject(method = "serverTick", at = @At("HEAD"))
     private static void checkExclusiveWoodSwordFire(Level level, BlockPos pos, BlockState state, AbstractFurnaceBlockEntity blockEntity, CallbackInfo ci) {

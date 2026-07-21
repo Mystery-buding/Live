@@ -35,19 +35,21 @@ public class VoidSwordToolTip {
 
             elements.add(Either.left(event.getItemStack().getHoverName()));
             elements.add(Either.left(Component.literal("这只是一把普普通通的剑！").withStyle(ChatFormatting.GRAY)));
+
             elements.add(Either.left(Component.literal("无尽的虚空！").withStyle(ChatFormatting.DARK_GRAY)));
+
             elements.add(Either.left(Component.literal("在主手时:").withStyle(ChatFormatting.GRAY)));
 
             elements.add(Either.left(Component.literal(" + ").withStyle(ChatFormatting.DARK_GREEN)
-                    .append(Component.literal("Infinite Universe").withStyle(ChatFormatting.GRAY))
+                    .append(VoidRainbowText.rainbow("虚空"))
                     .append(Component.literal(" 攻击伤害").withStyle(ChatFormatting.DARK_GREEN))));
 
             elements.add(Either.left(Component.literal(" + ").withStyle(ChatFormatting.DARK_GREEN)
-                    .append(Component.literal("Infinite Universe").withStyle(ChatFormatting.GRAY))
+                    .append(VoidRainbowText.rainbow("虚空"))
                     .append(Component.literal(" 攻击距离").withStyle(ChatFormatting.DARK_GREEN))));
 
             elements.add(Either.left(Component.literal(" + ").withStyle(ChatFormatting.DARK_GREEN)
-                    .append(Component.literal("Infinite Universe").withStyle(ChatFormatting.GRAY))
+                    .append(VoidRainbowText.rainbow("虚空"))
                     .append(Component.literal(" 耐久").withStyle(ChatFormatting.DARK_GREEN))));
 
             ResourceLocation registryName = ForgeRegistries.ITEMS.getKey(event.getItemStack().getItem());
@@ -113,8 +115,7 @@ public class VoidSwordToolTip {
                             y += 14;
                         }
 
-                        int color = (alpha << 24) | 0xFFFFFF;
-                        event.getGuiGraphics().drawString(font, nameText, x, y, color, true);
+                        VoidRainbowText.drawRainbow(event.getGuiGraphics(), font, nameText, x, y, alpha);
                     }
                 }
             }

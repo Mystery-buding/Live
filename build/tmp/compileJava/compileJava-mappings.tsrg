@@ -1,11 +1,11 @@
-mystery_buding/live/mixin/entity/LivingEntityMixin DATA_HEALTH_ID f_20961_
-mystery_buding/live/mixin/HumanoidModelMixin rightArm f_102811_
-mystery_buding/live/mixin/HumanoidModelMixin leftArm f_102812_
-mystery_buding/live/mixin/VoidSwordFire litTime f_58316_
-mystery_buding/live/mixin/VoidSwordFire litDuration f_58317_
-mystery_buding/live/mixin/VoidSwordFire cookingProgress f_58318_
-mystery_buding/live/mixin/VoidSwordFire cookingTotalTime f_58319_
-mystery_buding/live/mixin/DamageSourceMixin getDirectEntity ()Lnet/minecraft/world/entity/Entity; m_7640_
-mystery_buding/live/mixin/entity/LivingEntityMixin getHealth ()F m_21223_
-mystery_buding/live/mixin/entity/LivingEntityMixin die (Lnet/minecraft/world/damagesource/DamageSource;)V m_6667_
-mystery_buding/live/mixin/ItemInHandRendererMixin renderPlayerArm (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IFFLnet/minecraft/world/entity/HumanoidArm;)V m_109346_
+mystery_buding/live/mixin/function/VoidSwordFire litTime f_58316_
+mystery_buding/live/mixin/function/VoidSwordFire litDuration f_58317_
+mystery_buding/live/mixin/function/VoidSwordFire cookingProgress f_58318_
+mystery_buding/live/mixin/function/VoidSwordFire cookingTotalTime f_58319_
+mystery_buding/live/mixin/renderer/HumanoidModelMixin rightArm f_102811_
+mystery_buding/live/mixin/renderer/HumanoidModelMixin leftArm f_102812_
+mystery_buding/live/mixin/sword/VoidSwordBypassInvulMixin invulnerableTime f_19802_
+mystery_buding/live/mixin/entity/speed/AttributeInstanceGuardMixin getModifier (Ljava/util/UUID;)Lnet/minecraft/world/entity/ai/attributes/AttributeModifier; m_22111_
+mystery_buding/live/mixin/entity/speed/AttributeInstanceGuardMixin getBaseValue ()D m_22115_
+mystery_buding/live/mixin/entity/speed/AttributeInstanceGuardMixin getAttribute ()Lnet/minecraft/world/entity/ai/attributes/Attribute; m_22099_
+mystery_buding/live/mixin/renderer/ItemInHandRendererMixin renderPlayerArm (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IFFLnet/minecraft/world/entity/HumanoidArm;)V m_109346_

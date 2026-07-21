@@ -5,17 +5,21 @@
   "compatibilityLevel": "JAVA_8",
   "refmap": "live.refmap.json",
   "mixins": [
-    "entity.PlayerMixin",
-    "entity.LivingEntityMixin",
-    "VoidSwordFire",
-    "VoidSwordNoSlow",
-    "MixinItemRenderer",
-    "ItemInHandRendererMixin",
-    "cosmic.CosmicAfterLevelMixin",
-    "DamageSourceMixin"
+    "function.VoidSwordFire",
+    "function.VoidSwordNoSlow",
+    "sword.VoidSwordNoCooldown",
+    "sword.VoidSwordReachMixin",
+    "sword.VoidSwordBypassInvulMixin",
+    "sword.VoidSwordHurtCooldownMixin",
+    "sword.ItemStackTagMixin",
+    "entity.speed.AttributeInstanceGuardMixin",
+    "function.VoidSwordInstantPortalMixin",
+    "renderer.MixinItemRenderer",
+    "renderer.ItemInHandRendererMixin",
+    "cosmic.CosmicAfterLevelMixin"
   ],
   "client": [
-    "HumanoidModelMixin"
+    "renderer.HumanoidModelMixin"
   ],
   "injectors": {
     "defaultRequire": 1

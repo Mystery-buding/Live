@@ -1,4 +1,4 @@
-package mystery_buding.live.mixin;
+package mystery_buding.live.mixin.renderer;
 
 import mystery_buding.live.client.cosmic.BakedModelRendererBase;
 import mystery_buding.live.client.cosmic.VoidGlitchRenderer;

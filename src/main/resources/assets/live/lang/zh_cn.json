@@ -1,6 +1,6 @@
 {
   "item.live.void_sword": "虚空",
   "creativetab.live_tab": "活着",
-  "death.attack.void_kill": "%1$s 被 %2$s 抛至虚空碾压致死",
-  "death.attack.void_kill.item": "%1$s 被 %2$s 用 %3$s 抛至虚空碾压致死"
+  "death.attack.void": "%1$s 被虚空吞噬了",
+  "death.attack.void.player": "%1$s 被 %2$s 的虚空吞噬了"
 }

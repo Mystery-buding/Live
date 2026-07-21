@@ -1,6 +1,7 @@
 package mystery_buding.live;
 
 import mystery_buding.live.item.void_sword.recipe.LiveRecipes;
+import mystery_buding.live.item.void_sword.VoidSwordNetwork;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.eventbus.api.IEventBus;
 import net.minecraftforge.fml.common.Mod;
@@ -30,5 +31,7 @@ public class Live {
         if (FMLEnvironment.dist.isClient()) {
             mystery_buding.live.client.CosmicClient.init(modEventBus);
         }
+
+        VoidSwordNetwork.register();
     }
 }

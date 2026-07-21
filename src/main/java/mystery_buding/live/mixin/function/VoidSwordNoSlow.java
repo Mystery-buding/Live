@@ -1,4 +1,4 @@
-package mystery_buding.live.mixin;
+package mystery_buding.live.mixin.function;
 
 import mystery_buding.live.item.void_sword.VoidSword;
 import net.minecraft.world.entity.Entity;
@@ -11,6 +11,7 @@ import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 import org.spongepowered.asm.mixin.injection.callback.CallbackInfoReturnable;
 
+//禁止减速
 @Mixin(Entity.class)
 public abstract class VoidSwordNoSlow {
 

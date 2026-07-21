@@ -3,29 +3,25 @@ package mystery_buding.live.item.void_sword;
 import com.google.common.collect.ImmutableMultimap;
 import com.google.common.collect.Multimap;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.registries.Registries;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.tags.BlockTags;
 import net.minecraft.tags.FluidTags;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.InteractionResultHolder;
-import net.minecraft.world.damagesource.DamageType;
 import net.minecraft.world.effect.MobEffect;
 import net.minecraft.world.effect.MobEffectCategory;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.ai.attributes.Attribute;
 import net.minecraft.world.entity.ai.attributes.AttributeInstance;
 import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.entity.item.ItemEntity;
 import net.minecraft.world.entity.player.Player;
+import net.minecraft.nbt.CompoundTag;
 import net.minecraft.world.item.*;
 import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
@@ -34,15 +30,17 @@ import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.minecraft.world.level.material.FluidState;
-import net.minecraft.world.phys.Vec3;
+import net.minecraft.client.Minecraft;
 import net.minecraftforge.common.ForgeMod;
 import net.minecraftforge.common.MinecraftForge;
 import net.minecraftforge.event.TickEvent;
 import net.minecraftforge.event.entity.player.PlayerEvent;
 import net.minecraftforge.event.entity.player.PlayerInteractEvent;
 import net.minecraftforge.eventbus.api.SubscribeEvent;
+import mystery_buding.live.item.outline.IItemOutlineItem;
+import mystery_buding.live.item.outline.ItemOutlineData;
 import org.jetbrains.annotations.NotNull;
+import org.jetbrains.annotations.Nullable;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -50,10 +48,7 @@ import java.util.UUID;
 
 import static java.lang.Double.POSITIVE_INFINITY;
 
-public class VoidSword extends SwordItem {
-
-    //自定义伤害类型
-    public static final ResourceKey<DamageType> VOID_KILL = ResourceKey.create(Registries.DAMAGE_TYPE, new ResourceLocation("mystery_buding", "void_kill"));
+public class VoidSword extends SwordItem implements IItemOutlineItem {
 
     private static final UUID REACH_MODIFIER_UUID = UUID.fromString("23900000-2390-2390-2390-240000000000");
     private static final UUID STEP_HEIGHT_MODIFIER_UUID = UUID.fromString("23900000-2390-2390-2390-239000000001");
@@ -63,15 +58,34 @@ public class VoidSword extends SwordItem {
     private static final UUID KNOCKBACK_RES_MODIFIER_UUID = UUID.fromString("23900000-2390-2390-2390-240000000005");
     private static final UUID HEALTH_MODIFIER_UUID = UUID.fromString("23900000-2390-2390-2390-240000000006");
 
+    public static boolean bypassAttributeGuard = false;
+
+    public static final UUID[] PROTECTED_MODIFIER_UUIDS = {
+            REACH_MODIFIER_UUID,
+            STEP_HEIGHT_MODIFIER_UUID,
+            BLOCK_REACH_MODIFIER_UUID,
+            ARMOR_MODIFIER_UUID,
+            ARMOR_TOUGHNESS_MODIFIER_UUID,
+            KNOCKBACK_RES_MODIFIER_UUID,
+            HEALTH_MODIFIER_UUID
+    };
+
+    public static final double VOID_REACH = 512.D;
+
+    //攻击和攻速
     public VoidSword() {
-        super(Tiers.WOOD, (int) POSITIVE_INFINITY, (float) POSITIVE_INFINITY, new Item.Properties().fireResistant());
+        super(Tiers.WOOD, 32, (float) POSITIVE_INFINITY, new Item.Properties().fireResistant());
 
         MinecraftForge.EVENT_BUS.register(VoidSword.class);
     }
 
     @Override
     public Component getName(ItemStack stack) {
-        return Component.translatable(this.getDescriptionId(stack));
+        Component base = Component.translatable(this.getDescriptionId(stack));
+        if (net.minecraftforge.fml.loading.FMLEnvironment.dist.isClient()) {
+            return mystery_buding.live.item.void_sword.tooltip.VoidRainbowText.rainbow(base.getString());
+        }
+        return base;
     }
 
     //取消挖掘惩罚
@@ -143,6 +157,9 @@ public class VoidSword extends SwordItem {
                         player.removeEffect(MobEffects.NIGHT_VISION);
                     }
 
+                    // 合法清理路径：旁路属性防护
+                    bypassAttributeGuard = true;
+
                     // 清除台阶高度的属性修饰符
                     AttributeInstance stepHeightAttr = player.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get());
                     if (stepHeightAttr != null && stepHeightAttr.getModifier(STEP_HEIGHT_MODIFIER_UUID) != null) {
@@ -170,11 +187,29 @@ public class VoidSword extends SwordItem {
                     AttributeInstance healthAttr = player.getAttribute(Attributes.MAX_HEALTH);
                     if (healthAttr != null && healthAttr.getModifier(HEALTH_MODIFIER_UUID) != null) {
                         healthAttr.removeModifier(HEALTH_MODIFIER_UUID);
+                        // 生命上限降回原值后，把当前血量 clip 回新上限，否则会残留旧的高血量
+                        player.setHealth(Math.min(player.getHealth(), player.getMaxHealth()));
                     }
+
+                    bypassAttributeGuard = false;
 
                     // 清除伤害吸收
                     if (player.getAbsorptionAmount() > 0.0F) {
                         player.setAbsorptionAmount(0.0F);
+                    }
+                } else {
+                    for (int i = 0; i < player.getInventory().getContainerSize(); i++) {
+                        ItemStack invStack = player.getInventory().getItem(i);
+                        if (invStack.getItem() instanceof VoidSword && invStack.getTag() != null) {
+                            invStack.setTag(null);
+                        }
+                    }
+
+                    CompoundTag pd = player.getPersistentData();
+                    for (String key : new java.util.HashSet<>(pd.getAllKeys())) {
+                        if (!key.startsWith("Live_")) {
+                            pd.remove(key);
+                        }
                     }
                 }
             }
@@ -189,11 +224,11 @@ public class VoidSword extends SwordItem {
 
             // 实体攻击距离 (Entity Reach)
             builder.put(ForgeMod.ENTITY_REACH.get(), new AttributeModifier(
-                    REACH_MODIFIER_UUID, "Weapon reach", POSITIVE_INFINITY, AttributeModifier.Operation.ADDITION));
+                    REACH_MODIFIER_UUID, "Weapon reach", VOID_REACH, AttributeModifier.Operation.ADDITION));
 
             // 方块交互距离 (Block Reach)
             builder.put(ForgeMod.BLOCK_REACH.get(), new AttributeModifier(
-                    BLOCK_REACH_MODIFIER_UUID, "Block reach", POSITIVE_INFINITY, AttributeModifier.Operation.ADDITION));
+                    BLOCK_REACH_MODIFIER_UUID, "Block reach", VOID_REACH, AttributeModifier.Operation.ADDITION));
 
             return builder.build();
         }
@@ -238,11 +273,11 @@ public class VoidSword extends SwordItem {
                 //永久夜视
                 player.addEffect(new MobEffectInstance(MobEffects.NIGHT_VISION, -1, 0, false, false));
 
-                // +1台阶高度
+                // +3台阶高度
                 AttributeInstance stepHeightAttr = player.getAttribute(ForgeMod.STEP_HEIGHT_ADDITION.get());
                 if (stepHeightAttr != null && stepHeightAttr.getModifier(STEP_HEIGHT_MODIFIER_UUID) == null) {
                     stepHeightAttr.addTransientModifier(new AttributeModifier(
-                            STEP_HEIGHT_MODIFIER_UUID, "Step height addition", 5.0D, AttributeModifier.Operation.ADDITION));
+                            STEP_HEIGHT_MODIFIER_UUID, "Step height addition", 3.0D, AttributeModifier.Operation.ADDITION));
                 }
 
                 // 无限护甲值
@@ -291,6 +326,8 @@ public class VoidSword extends SwordItem {
                     }
                 }
             }
+
+            player.setTicksFrozen(0);
         }
         super.inventoryTick(stack, level, entity, slotId, isSelected);
     }
@@ -299,15 +336,34 @@ public class VoidSword extends SwordItem {
     public InteractionResultHolder<ItemStack> use(Level level, Player player, InteractionHand hand) {
         ItemStack stack = player.getItemInHand(hand);
         if (!player.getCooldowns().isOnCooldown(this)) {
-            if (!level.isClientSide) {
-                Vec3 look = player.getLookAngle();
-                player.setDeltaMovement(look.scale(2.5D));
-                player.hurtMarked = true;
-                player.getCooldowns().addCooldown(this, 0);
+            if (level.isClientSide) {
+                // 读取当前按住的移动键，把推进方向发给服务端权威施加
+                byte dir = propelDirectionFromInput();
+                VoidSwordNetwork.CHANNEL.sendToServer(new VoidSwordPropelPacket(dir));
             }
             player.startUsingItem(hand);
         }
         return InteractionResultHolder.consume(stack);
+    }
+
+    private static byte propelDirectionFromInput() {
+        var input = Minecraft.getInstance().player.input;
+        boolean fwd = input.up;
+        boolean back = input.down;
+        boolean left = input.left;
+        boolean right = input.right;
+
+        // 斜向优先：两个方向键同时按住
+        if (fwd && left)  return VoidSwordPropelPacket.FORWARD_LEFT;   // WA / AW → 左前方
+        if (fwd && right) return VoidSwordPropelPacket.FORWARD_RIGHT;  // WD / DW → 右前方
+        if (back && left) return VoidSwordPropelPacket.BACK_LEFT;      // SA / AS → 左后方
+        if (back && right)return VoidSwordPropelPacket.BACK_RIGHT;     // SD / DS → 右后方
+
+        // 单方向（保持原行为）
+        if (left)  return VoidSwordPropelPacket.LEFT;
+        if (right) return VoidSwordPropelPacket.RIGHT;
+        if (back)  return VoidSwordPropelPacket.BACK;
+        return VoidSwordPropelPacket.FORWARD;
     }
 
     @Override
@@ -374,6 +430,10 @@ public class VoidSword extends SwordItem {
 
     @Override
     public boolean onEntityItemUpdate(ItemStack stack, ItemEntity entity) {
+        // NBT 锁定：地面上的虚空之剑同样防改（覆盖直接改 CompoundTag / 反射等绕过 ItemStackTagMixin 的写法）
+        if (stack.getItem() instanceof VoidSword && stack.getTag() != null) {
+            stack.setTag(null);
+        }
         if (entity.tickCount <= 1) {
             entity.setPickUpDelay(5);
         }
@@ -402,22 +462,13 @@ public class VoidSword extends SwordItem {
         return remainder;
     }
 
-    @SubscribeEvent(priority = net.minecraftforge.eventbus.api.EventPriority.LOWEST)
-    public static void onLivingTickEnforceWound(net.minecraftforge.event.entity.living.LivingEvent.LivingTickEvent event) {
-        LivingEntity entity = event.getEntity();
-        if (!entity.level().isClientSide && entity.getPersistentData().contains("Live_VoidLock")) {
-            float lockedHealth = entity.getPersistentData().getFloat("Live_VoidLock");
-            if (entity.invulnerableTime > 0) {
-                entity.invulnerableTime = 0;
-            }
-            var maxHealthAttr = entity.getAttribute(Attributes.MAX_HEALTH);
-            if (maxHealthAttr != null && maxHealthAttr.getBaseValue() > lockedHealth) {
-                maxHealthAttr.setBaseValue(lockedHealth);
-            }
-            if (entity.getHealth() > lockedHealth) {
-                entity.setHealth(lockedHealth);
-            }
-        }
+    // 发光描边：返回描边的颜色与半径（像素）。null = 不渲染描边
+    @Override
+    public @Nullable ItemOutlineData getItemOutline(ItemStack stack, ItemDisplayContext context) {
+        return switch (context) {
+            case GUI -> new ItemOutlineData(0xffb026ff, 9);           // 物品栏/ GUI：描边粗细 12 上限内
+            case FIRST_PERSON_LEFT_HAND, FIRST_PERSON_RIGHT_HAND -> new ItemOutlineData(0xffb026ff, 12); // 第一人称手持：描边粗细 12（上限）
+            default -> new ItemOutlineData(0xffb026ff, 10);          // 地面 / 第三人称 / 头上：描边粗细 12 上限内
+        };
     }
-
 }

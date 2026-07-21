@@ -9654,22 +9654,22 @@ com/mojang/realmsclient/util/task/WorldCreationTask com/mojang/realmsclient/util
 		3 p_90471_ p_90471_
 	run ()V run
 com/mojang/realmsclient/util/task/package-info com/mojang/realmsclient/util/task/package-info
-mystery_buding/live/mixin/DamageSourceMixin mystery_buding/live/mixin/DamageSourceMixin
-	getDirectEntity ()Lnet/minecraft/world/entity/Entity; m_7640_
-mystery_buding/live/mixin/HumanoidModelMixin mystery_buding/live/mixin/HumanoidModelMixin
-	leftArm f_102812_
-	rightArm f_102811_
-mystery_buding/live/mixin/ItemInHandRendererMixin mystery_buding/live/mixin/ItemInHandRendererMixin
-	renderPlayerArm (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IFFLnet/minecraft/world/entity/HumanoidArm;)V m_109346_
-mystery_buding/live/mixin/VoidSwordFire mystery_buding/live/mixin/VoidSwordFire
+mystery_buding/live/mixin/entity/speed/AttributeInstanceGuardMixin mystery_buding/live/mixin/entity/speed/AttributeInstanceGuardMixin
+	getAttribute ()Lnet/minecraft/world/entity/ai/attributes/Attribute; m_22099_
+	getBaseValue ()D m_22115_
+	getModifier (Ljava/util/UUID;)Lnet/minecraft/world/entity/ai/attributes/AttributeModifier; m_22111_
+mystery_buding/live/mixin/function/VoidSwordFire mystery_buding/live/mixin/function/VoidSwordFire
 	cookingProgress f_58318_
 	cookingTotalTime f_58319_
 	litDuration f_58317_
 	litTime f_58316_
-mystery_buding/live/mixin/entity/LivingEntityMixin mystery_buding/live/mixin/entity/LivingEntityMixin
-	DATA_HEALTH_ID f_20961_
-	die (Lnet/minecraft/world/damagesource/DamageSource;)V m_6667_
-	getHealth ()F m_21223_
+mystery_buding/live/mixin/renderer/HumanoidModelMixin mystery_buding/live/mixin/renderer/HumanoidModelMixin
+	leftArm f_102812_
+	rightArm f_102811_
+mystery_buding/live/mixin/renderer/ItemInHandRendererMixin mystery_buding/live/mixin/renderer/ItemInHandRendererMixin
+	renderPlayerArm (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IFFLnet/minecraft/world/entity/HumanoidArm;)V m_109346_
+mystery_buding/live/mixin/sword/VoidSwordBypassInvulMixin mystery_buding/live/mixin/sword/VoidSwordBypassInvulMixin
+	invulnerableTime f_19802_
 net/minecraft/BlockUtil net/minecraft/BlockUtil
 	<init> ()V <init>
 	getLargestRectangleAround (Lnet/minecraft/core/BlockPos;Lnet/minecraft/core/Direction$Axis;ILnet/minecraft/core/Direction$Axis;ILjava/util/function/Predicate;)Lnet/minecraft/BlockUtil$FoundRectangle; m_124334_
