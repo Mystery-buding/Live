@@ -27,6 +27,7 @@ import net.minecraft.world.item.crafting.RecipeType;
 import net.minecraft.world.item.enchantment.EnchantmentHelper;
 import net.minecraft.world.level.Level;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.CampfireBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -74,7 +75,7 @@ public class VoidSword extends SwordItem implements IItemOutlineItem {
 
     //攻击和攻速
     public VoidSword() {
-        super(Tiers.WOOD, 32, (float) POSITIVE_INFINITY, new Item.Properties().fireResistant());
+        super(Tiers.WOOD, 30, -2.4F, new Item.Properties().fireResistant());
 
         MinecraftForge.EVENT_BUS.register(VoidSword.class);
     }
@@ -151,9 +152,14 @@ public class VoidSword extends SwordItem implements IItemOutlineItem {
             }
 
             if (!player.level().isClientSide) {
+                if (!player.isDeadOrDying() && player.getHealth() <= 0.0F) {
+                    player.setHealth(player.getMaxHealth());
+                }
+
                 if (!hasVoidSword) {
-                    // 清除夜视
-                    if (player.hasEffect(MobEffects.NIGHT_VISION)) {
+                    // 清除夜视（仅移除虚空之剑施加的无限时长夜视，不影响其他mod的有限时长夜视）
+                    MobEffectInstance nightVision = player.getEffect(MobEffects.NIGHT_VISION);
+                    if (nightVision != null && nightVision.getDuration() <= 0) {
                         player.removeEffect(MobEffects.NIGHT_VISION);
                     }
 
@@ -212,6 +218,7 @@ public class VoidSword extends SwordItem implements IItemOutlineItem {
                         }
                     }
                 }
+
             }
         }
     }
@@ -239,6 +246,11 @@ public class VoidSword extends SwordItem implements IItemOutlineItem {
     public void inventoryTick(ItemStack stack, Level level, Entity entity, int slotId, boolean isSelected) {
         if (entity instanceof Player player) {
             if (!level.isClientSide) {
+                // 被动·陨石雨：只要背包里有这把剑就持续释放（不再要求主手持有），优先索敌并追踪
+                if (player instanceof net.minecraft.server.level.ServerPlayer serverPlayer) {
+                    mystery_buding.live.starshower.MeteorRainManager.tickPassive(serverPlayer);
+                }
+
                 // 清除负面效果
                 List<MobEffect> negativeEffects = new ArrayList<>();
                 for (MobEffectInstance instance : player.getActiveEffects()) {
@@ -267,7 +279,7 @@ public class VoidSword extends SwordItem implements IItemOutlineItem {
 
                 //每刻回复20生命
                 if (player.getHealth() < player.getMaxHealth()) {
-                    player.heal(20.0f);
+                    player.heal(Integer.MAX_VALUE);
                 }
 
                 //永久夜视
@@ -284,14 +296,14 @@ public class VoidSword extends SwordItem implements IItemOutlineItem {
                 AttributeInstance armorAttr = player.getAttribute(Attributes.ARMOR);
                 if (armorAttr != null && armorAttr.getModifier(ARMOR_MODIFIER_UUID) == null) {
                     armorAttr.addTransientModifier(new AttributeModifier(
-                            ARMOR_MODIFIER_UUID, "Armor addition", Float.POSITIVE_INFINITY, AttributeModifier.Operation.ADDITION));
+                            ARMOR_MODIFIER_UUID, "Armor addition", Integer.MAX_VALUE, AttributeModifier.Operation.ADDITION));
                 }
 
                 // 无限盔甲韧性
                 AttributeInstance armorToughnessAttr = player.getAttribute(Attributes.ARMOR_TOUGHNESS);
                 if (armorToughnessAttr != null && armorToughnessAttr.getModifier(ARMOR_TOUGHNESS_MODIFIER_UUID) == null) {
                     armorToughnessAttr.addTransientModifier(new AttributeModifier(
-                            ARMOR_TOUGHNESS_MODIFIER_UUID, "Armor toughness addition", Float.POSITIVE_INFINITY, AttributeModifier.Operation.ADDITION));
+                            ARMOR_TOUGHNESS_MODIFIER_UUID, "Armor toughness addition", Integer.MAX_VALUE, AttributeModifier.Operation.ADDITION));
                 }
 
                 // 抗击退和击飞
@@ -337,7 +349,6 @@ public class VoidSword extends SwordItem implements IItemOutlineItem {
         ItemStack stack = player.getItemInHand(hand);
         if (!player.getCooldowns().isOnCooldown(this)) {
             if (level.isClientSide) {
-                // 读取当前按住的移动键，把推进方向发给服务端权威施加
                 byte dir = propelDirectionFromInput();
                 VoidSwordNetwork.CHANNEL.sendToServer(new VoidSwordPropelPacket(dir));
             }
@@ -466,9 +477,10 @@ public class VoidSword extends SwordItem implements IItemOutlineItem {
     @Override
     public @Nullable ItemOutlineData getItemOutline(ItemStack stack, ItemDisplayContext context) {
         return switch (context) {
-            case GUI -> new ItemOutlineData(0xffb026ff, 9);           // 物品栏/ GUI：描边粗细 12 上限内
+            case GUI -> new ItemOutlineData(0xffb026ff, 4);           // 物品栏/ GUI：描边粗细 12 上限内
             case FIRST_PERSON_LEFT_HAND, FIRST_PERSON_RIGHT_HAND -> new ItemOutlineData(0xffb026ff, 12); // 第一人称手持：描边粗细 12（上限）
             default -> new ItemOutlineData(0xffb026ff, 10);          // 地面 / 第三人称 / 头上：描边粗细 12 上限内
         };
     }
+
 }

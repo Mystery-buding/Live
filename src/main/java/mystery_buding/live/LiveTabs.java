@@ -17,6 +17,8 @@ public class LiveTabs {
                     .title(Component.translatable("creativetab.live_tab"))
                     .displayItems((parameters, output) -> {
                         output.accept(Live.VoidSword.get());
+                        output.accept(Live.VoidIngot.get());
+                        output.accept(Live.CosmicCell.get());
                     })
                     .build()
     );

@@ -6,6 +6,9 @@
     "mystery_buding/live/mixin/renderer/MixinItemRenderer": {
       "render": "Lnet/minecraft/client/renderer/entity/ItemRenderer;m_115143_(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/resources/model/BakedModel;)V"
     },
+    "mystery_buding/live/mixin/sword/VoidSwordDeathScreenMixin": {
+      "die": "Lnet/minecraft/server/level/ServerPlayer;m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V"
+    },
     "mystery_buding/live/mixin/sword/VoidSwordHurtCooldownMixin": {
       "hurt": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
     },
@@ -14,11 +17,29 @@
       "addTagElement(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)V": "Lnet/minecraft/world/item/ItemStack;m_41700_(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)V",
       "getOrCreateTag()Lnet/minecraft/nbt/CompoundTag;": "Lnet/minecraft/world/item/ItemStack;m_41784_()Lnet/minecraft/nbt/CompoundTag;"
     },
+    "mystery_buding/live/mixin/sword/LivingEntityDieInvoker": {
+      "die": "m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V"
+    },
     "mystery_buding/live/mixin/renderer/HumanoidModelMixin": {
       "setupAnim": "Lnet/minecraft/client/model/HumanoidModel;m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V"
     },
     "mystery_buding/live/mixin/function/VoidSwordInstantPortalMixin": {
       "getPortalWaitTime": "Lnet/minecraft/world/entity/player/Player;m_6078_()I"
+    },
+    "mystery_buding/live/mixin/sword/VoidSwordInstaKillMixin": {
+      "attack(Lnet/minecraft/world/entity/Entity;)V": "Lnet/minecraft/world/entity/player/Player;m_5706_(Lnet/minecraft/world/entity/Entity;)V"
+    },
+    "mystery_buding/live/mixin/sword/VoidSwordKeepInventoryMixin": {
+      "dropAll()V": "Lnet/minecraft/world/entity/player/Inventory;m_36071_()V"
+    },
+    "mystery_buding/live/mixin/sword/LivingEntityHealthAccessor": {
+      "DATA_HEALTH_ID": "f_20961_:Lnet/minecraft/network/syncher/EntityDataAccessor;"
+    },
+    "mystery_buding/live/mixin/sword/VoidSwordBypassShieldMixin": {
+      "isDamageSourceBlocked": "Lnet/minecraft/world/entity/LivingEntity;m_21275_(Lnet/minecraft/world/damagesource/DamageSource;)Z"
+    },
+    "mystery_buding/live/mixin/sword/VoidSwordBypassTotemMixin": {
+      "checkTotemDeathProtection": "Lnet/minecraft/world/entity/LivingEntity;m_21262_(Lnet/minecraft/world/damagesource/DamageSource;)Z"
     },
     "mystery_buding/live/mixin/function/VoidSwordFire": {
       "serverTick": "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;m_155013_(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;)V"
@@ -36,10 +57,16 @@
     "mystery_buding/live/mixin/entity/speed/AttributeInstanceGuardMixin": {
       "setBaseValue(D)V": "Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;m_22100_(D)V"
     },
+    "mystery_buding/live/mixin/sword/VoidSwordBypassAbsorptionMixin": {
+      "actuallyHurt": "Lnet/minecraft/world/entity/LivingEntity;m_6475_(Lnet/minecraft/world/damagesource/DamageSource;F)V"
+    },
     "mystery_buding/live/mixin/sword/VoidSwordNoCooldown": {
       "getCooldownPercent(Lnet/minecraft/world/item/Item;F)F": "Lnet/minecraft/world/item/ItemCooldowns;m_41521_(Lnet/minecraft/world/item/Item;F)F",
       "addCooldown(Lnet/minecraft/world/item/Item;I)V": "Lnet/minecraft/world/item/ItemCooldowns;m_41524_(Lnet/minecraft/world/item/Item;I)V",
       "isOnCooldown(Lnet/minecraft/world/item/Item;)Z": "Lnet/minecraft/world/item/ItemCooldowns;m_41519_(Lnet/minecraft/world/item/Item;)Z"
+    },
+    "mystery_buding/live/mixin/sword/VoidSwordAttackStrengthMixin": {
+      "getAttackStrengthScale(F)F": "Lnet/minecraft/world/entity/player/Player;m_36403_(F)F"
     },
     "mystery_buding/live/mixin/function/VoidSwordNoSlow": {
       "getBlockSpeedFactor": "Lnet/minecraft/world/entity/Entity;m_6041_()F",
@@ -54,6 +81,9 @@
       "mystery_buding/live/mixin/renderer/MixinItemRenderer": {
         "render": "Lnet/minecraft/client/renderer/entity/ItemRenderer;m_115143_(Lnet/minecraft/world/item/ItemStack;Lnet/minecraft/world/item/ItemDisplayContext;ZLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IILnet/minecraft/client/resources/model/BakedModel;)V"
       },
+      "mystery_buding/live/mixin/sword/VoidSwordDeathScreenMixin": {
+        "die": "Lnet/minecraft/server/level/ServerPlayer;m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V"
+      },
       "mystery_buding/live/mixin/sword/VoidSwordHurtCooldownMixin": {
         "hurt": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
       },
@@ -62,11 +92,29 @@
         "addTagElement(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)V": "Lnet/minecraft/world/item/ItemStack;m_41700_(Ljava/lang/String;Lnet/minecraft/nbt/Tag;)V",
         "getOrCreateTag()Lnet/minecraft/nbt/CompoundTag;": "Lnet/minecraft/world/item/ItemStack;m_41784_()Lnet/minecraft/nbt/CompoundTag;"
       },
+      "mystery_buding/live/mixin/sword/LivingEntityDieInvoker": {
+        "die": "m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V"
+      },
       "mystery_buding/live/mixin/renderer/HumanoidModelMixin": {
         "setupAnim": "Lnet/minecraft/client/model/HumanoidModel;m_6973_(Lnet/minecraft/world/entity/LivingEntity;FFFFF)V"
       },
       "mystery_buding/live/mixin/function/VoidSwordInstantPortalMixin": {
         "getPortalWaitTime": "Lnet/minecraft/world/entity/player/Player;m_6078_()I"
+      },
+      "mystery_buding/live/mixin/sword/VoidSwordInstaKillMixin": {
+        "attack(Lnet/minecraft/world/entity/Entity;)V": "Lnet/minecraft/world/entity/player/Player;m_5706_(Lnet/minecraft/world/entity/Entity;)V"
+      },
+      "mystery_buding/live/mixin/sword/VoidSwordKeepInventoryMixin": {
+        "dropAll()V": "Lnet/minecraft/world/entity/player/Inventory;m_36071_()V"
+      },
+      "mystery_buding/live/mixin/sword/LivingEntityHealthAccessor": {
+        "DATA_HEALTH_ID": "f_20961_:Lnet/minecraft/network/syncher/EntityDataAccessor;"
+      },
+      "mystery_buding/live/mixin/sword/VoidSwordBypassShieldMixin": {
+        "isDamageSourceBlocked": "Lnet/minecraft/world/entity/LivingEntity;m_21275_(Lnet/minecraft/world/damagesource/DamageSource;)Z"
+      },
+      "mystery_buding/live/mixin/sword/VoidSwordBypassTotemMixin": {
+        "checkTotemDeathProtection": "Lnet/minecraft/world/entity/LivingEntity;m_21262_(Lnet/minecraft/world/damagesource/DamageSource;)Z"
       },
       "mystery_buding/live/mixin/function/VoidSwordFire": {
         "serverTick": "Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;m_155013_(Lnet/minecraft/world/level/Level;Lnet/minecraft/core/BlockPos;Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/world/level/block/entity/AbstractFurnaceBlockEntity;)V"
@@ -84,10 +132,16 @@
       "mystery_buding/live/mixin/entity/speed/AttributeInstanceGuardMixin": {
         "setBaseValue(D)V": "Lnet/minecraft/world/entity/ai/attributes/AttributeInstance;m_22100_(D)V"
       },
+      "mystery_buding/live/mixin/sword/VoidSwordBypassAbsorptionMixin": {
+        "actuallyHurt": "Lnet/minecraft/world/entity/LivingEntity;m_6475_(Lnet/minecraft/world/damagesource/DamageSource;F)V"
+      },
       "mystery_buding/live/mixin/sword/VoidSwordNoCooldown": {
         "getCooldownPercent(Lnet/minecraft/world/item/Item;F)F": "Lnet/minecraft/world/item/ItemCooldowns;m_41521_(Lnet/minecraft/world/item/Item;F)F",
         "addCooldown(Lnet/minecraft/world/item/Item;I)V": "Lnet/minecraft/world/item/ItemCooldowns;m_41524_(Lnet/minecraft/world/item/Item;I)V",
         "isOnCooldown(Lnet/minecraft/world/item/Item;)Z": "Lnet/minecraft/world/item/ItemCooldowns;m_41519_(Lnet/minecraft/world/item/Item;)Z"
+      },
+      "mystery_buding/live/mixin/sword/VoidSwordAttackStrengthMixin": {
+        "getAttackStrengthScale(F)F": "Lnet/minecraft/world/entity/player/Player;m_36403_(F)F"
       },
       "mystery_buding/live/mixin/function/VoidSwordNoSlow": {
         "getBlockSpeedFactor": "Lnet/minecraft/world/entity/Entity;m_6041_()F",

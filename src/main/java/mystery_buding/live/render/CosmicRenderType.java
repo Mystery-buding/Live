@@ -81,4 +81,22 @@ public abstract class CosmicRenderType extends RenderType {
                     .setWriteMaskState(COLOR_WRITE)
                     .createCompositeState(false)
     );
+
+    /** 结界液态玻璃 + 折射层：采样“背后场景”做折射，双面绘制。 */
+    public static final RenderType LIQUID_GLASS_WARD = RenderType.create(
+            new ResourceLocation(Live.MODID, "liquid_glass_ward").toString(),
+            DefaultVertexFormat.NEW_ENTITY,
+            VertexFormat.Mode.QUADS,
+            256,
+            true,
+            false,
+            RenderType.CompositeState.builder()
+                    .setShaderState(new RenderStateShard.ShaderStateShard(() -> CosmicShaders.liquidGlassWardShader))
+                    .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
+                    .setDepthTestState(LEQUAL_DEPTH_TEST)
+                    .setCullState(NO_CULL)
+                    .setWriteMaskState(COLOR_WRITE)
+                    .setOutputState(MAIN_TARGET)
+                    .createCompositeState(false)
+    );
 }

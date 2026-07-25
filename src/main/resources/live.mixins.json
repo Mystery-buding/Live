@@ -8,15 +8,24 @@
     "function.VoidSwordFire",
     "function.VoidSwordNoSlow",
     "sword.VoidSwordNoCooldown",
+    "sword.VoidSwordAttackStrengthMixin",
     "sword.VoidSwordReachMixin",
     "sword.VoidSwordBypassInvulMixin",
+    "sword.VoidSwordInstaKillMixin",
     "sword.VoidSwordHurtCooldownMixin",
     "sword.ItemStackTagMixin",
     "entity.speed.AttributeInstanceGuardMixin",
     "function.VoidSwordInstantPortalMixin",
     "renderer.MixinItemRenderer",
     "renderer.ItemInHandRendererMixin",
-    "cosmic.CosmicAfterLevelMixin"
+    "cosmic.CosmicAfterLevelMixin",
+    "sword.VoidSwordDeathScreenMixin",
+    "sword.VoidSwordBypassShieldMixin",
+    "sword.VoidSwordBypassTotemMixin",
+    "sword.VoidSwordBypassAbsorptionMixin",
+    "sword.LivingEntityHealthAccessor",
+    "sword.LivingEntityDieInvoker",
+    "sword.VoidSwordKeepInventoryMixin"
   ],
   "client": [
     "renderer.HumanoidModelMixin"

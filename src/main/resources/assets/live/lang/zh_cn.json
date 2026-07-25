@@ -1,6 +1,14 @@
 {
-  "item.live.void_sword": "虚空",
+  "item.live.requiem_of_the_evernight": "永夜安息曲",
+  "item.live.void_ingot": "虚空锭",
+  "item.live.cosmic_cells": "宇宙细胞",
+  "item.live.cosmic_cells.desc": "这是从宇宙坠落而来的细胞，摸起来软软的，但是极其坚硬！",
   "creativetab.live_tab": "活着",
-  "death.attack.void": "%1$s 被虚空吞噬了",
-  "death.attack.void.player": "%1$s 被 %2$s 的虚空吞噬了"
+  "death.attack.void_realm": "%1$s 诡异世界撕碎！",
+  "death.attack.void_realm.player": "%1$s 被 %2$s 诡异世界撕碎！",
+  "effect.live.ban_healing": "治愈压制",
+  "key.category.live": "活着",
+  "key.live.toggle_domain": "切换结界",
+  "key.live.toggle_meteor": "切换陨石雨",
+  "key.live.chain_mine": "一键连锁"
 }
