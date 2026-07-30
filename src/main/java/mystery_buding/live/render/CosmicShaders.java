@@ -42,6 +42,9 @@ public class CosmicShaders {
     public static Uniform lgWardTime;
     public static Uniform lgWardResolution;
 
+    // ---- 血条 shader（必须在启动时注册，不能渲染时懒加载，否则构造失败会退化成固定满格红条）----
+    public static ShaderInstance healthBarShader;
+
     /** 折射层用的场景抓取离屏缓冲（保存“结界背后”的画面）。
      *  RenderTarget 是抽象类，这里用具体的 TextureTarget（专为“渲染进纹理再采样”设计）。 */
     public static RenderTarget refractionTarget = null;
@@ -82,6 +85,10 @@ public class CosmicShaders {
                         lgWardTime = shader.getUniform("Time");
                         lgWardResolution = shader.getUniform("Resolution");
                     }
+            );
+            event.registerShader(
+                    new ShaderInstance(event.getResourceProvider(), ResourceLocation.fromNamespaceAndPath(Live.MODID, "health_bar"), DefaultVertexFormat.POSITION_TEX),
+                    shader -> { healthBarShader = shader; }
             );
         } catch (IOException e) {
             throw new RuntimeException("无法加载 Cosmic 着色器！请检查 assets/live/shaders/core/ 目录下的文件是否完整和正确。", e);

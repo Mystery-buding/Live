@@ -1,14 +1,15 @@
 {
-  "item.live.requiem_of_the_evernight": "永夜安息曲",
-  "item.live.void_ingot": "虚空锭",
-  "item.live.cosmic_cells": "宇宙细胞",
+  "item.live.evernight_requiem": "永夜·安息曲",
+  "item.live.cosmic_ingot": "哈莫斯锭",
+  "item.live.cosmic_cells": "哈莫斯细胞",
   "item.live.cosmic_cells.desc": "这是从宇宙坠落而来的细胞，摸起来软软的，但是极其坚硬！",
+  "item.live.cosmic_dust": "哈莫斯之粉",
+  "item.live.cosmic_stick": "哈莫斯之棍",
   "creativetab.live_tab": "活着",
-  "death.attack.void_realm": "%1$s 诡异世界撕碎！",
-  "death.attack.void_realm.player": "%1$s 被 %2$s 诡异世界撕碎！",
+  "death.attack.cosmic_realm": "%1$s 被诡异世界撕碎！",
+  "death.attack.cosmic_realm.player": "%1$s 被 %2$s 诡异世界撕碎！",
   "effect.live.ban_healing": "治愈压制",
   "key.category.live": "活着",
   "key.live.toggle_domain": "切换结界",
-  "key.live.toggle_meteor": "切换陨石雨",
-  "key.live.chain_mine": "一键连锁"
+  "key.live.toggle_meteor": "切换陨石雨"
 }

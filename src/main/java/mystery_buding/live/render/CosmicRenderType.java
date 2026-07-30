@@ -39,6 +39,7 @@ public abstract class CosmicRenderType extends RenderType {
                     .setLightmapState(LIGHTMAP)
                     .setTransparencyState(TRANSLUCENT_TRANSPARENCY)
                     .setTextureState(BLOCK_SHEET)
+                    .setCullState(RenderType.NO_CULL)        // 双面渲染：第三人称转到背面也可见
                     .setLayeringState(SHADER_LAYER_DEPTH_BIAS)
                     .setOutputState(MAIN_TARGET)
                     .setWriteMaskState(COLOR_WRITE)

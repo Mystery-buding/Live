@@ -3,6 +3,7 @@ package mystery_buding.live.mixin.cosmic;
 import com.mojang.blaze3d.vertex.PoseStack;
 import mystery_buding.live.client.compat.oculus.CosmicItemLateRenderQueue;
 import mystery_buding.live.client.compat.oculus.ItemShaderModCompat;
+import mystery_buding.live.item.evernight_requiem.EvernightRequiemWorldRenderer;
 import net.minecraft.client.renderer.GameRenderer;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.injection.At;
@@ -23,6 +24,8 @@ public abstract class CosmicAfterLevelMixin {
     private void live$renderCosmicAfterHand(float partialTick, long finishTimeNano, PoseStack poseStack, CallbackInfo ci) {
         if (ItemShaderModCompat.isOculusShaderPackActive()) {
             CosmicItemLateRenderQueue.renderAll();
+            // 光影包激活时，永夜挽歌的世界光环也延迟到主帧缓冲重绘，绕开其延迟合成裁剪
+            EvernightRequiemWorldRenderer.drawDeferredAura(partialTick);
         }
     }
 }

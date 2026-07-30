@@ -3,8 +3,8 @@ Specification-Title: live
 Specification-Vendor: Mystery_buding
 Specification-Version: 1
 Implementation-Title: Live
-Implementation-Version: 0.3.8-forge_47.4.20_1.20.1
+Implementation-Version: 0.4.0-forge_47.4.20_1.20.1
 Implementation-Vendor: Mystery_buding
-Implementation-Timestamp: 2026-07-26T04:46:25+0800
+Implementation-Timestamp: 2026-07-31T00:44:56+0800
 MixinConfigs: live.mixins.json
 

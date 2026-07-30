@@ -1,14 +1,15 @@
 {
-  "item.live.requiem_of_the_evernight": "Requiem Of The Evernight",
-  "item.live.void_ingot": "Void Ingot",
-  "item.live.cosmic_cells": "Cosmic Cells",
+  "item.live.evernight_requiem": "Evernight · Requiem",
+  "item.live.cosmic_ingot": "Hamos Ingot",
+  "item.live.cosmic_cells": "Hamos Cells",
   "item.live.cosmic_cells.desc": "Cells that fell from the cosmos. They feel soft to the touch, yet are incredibly hard!",
+  "item.live.cosmic_dust": "Hamos Dust",
+  "item.live.cosmic_stick": "Hamos Stick",
   "creativetab.live_tab": "Live",
-  "death.attack.void_realm": "%1$s was dragged into a bizarre world and torn apart!",
-  "death.attack.void_realm.player": "%1$s was dragged into a bizarre world and torn apart by %2$s!",
+  "death.attack.cosmic_realm": "%1$s was dragged into a bizarre world and torn apart!",
+  "death.attack.cosmic_realm.player": "%1$s was dragged into a bizarre world and torn apart by %2$s!",
   "effect.live.ban_healing": "Healing Suppression",
   "key.category.live": "Live",
   "key.live.toggle_domain": "Toggle Domain",
-  "key.live.toggle_meteor": "Toggle Meteor Rain",
-  "key.live.chain_mine": "Chain Mine"
+  "key.live.toggle_meteor": "Toggle Meteor Rain"
 }

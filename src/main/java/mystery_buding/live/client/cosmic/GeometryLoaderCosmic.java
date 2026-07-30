@@ -48,6 +48,7 @@ public class GeometryLoaderCosmic implements IGeometryLoader<GeometryLoaderCosmi
         @Override
         public BakedModel bake(IGeometryBakingContext ctx, ModelBaker baker, Function<Material, TextureAtlasSprite> spriteGetter, ModelState modelState, ItemOverrides overrides, ResourceLocation modelLocation) {
             BakedModel baked = this.blockModel.bake(baker, this.blockModel, spriteGetter, modelState, modelLocation, true);
+
             return new BakedModelCosmic(baked, this.maskTexture);
         }
     }

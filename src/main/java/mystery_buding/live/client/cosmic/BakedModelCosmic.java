@@ -48,7 +48,7 @@ public class BakedModelCosmic extends BakedModelRendererBase {
         try {
             ItemOutlineDispatcher.renderIfNeeded(itemRenderer, stack, context, poseStack, model);
 
-            Function<BakedQuad, Integer> colorizer = VoidGlitchRenderer.getColorizer(stack);
+            Function<BakedQuad, Integer> colorizer = CosmicGlitchRenderer.getColorizer(stack);
 
             for (BakedModel pass : model.getRenderPasses(stack, true)) {
                 for (RenderType renderType : pass.getRenderTypes(stack, true)) {

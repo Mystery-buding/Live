@@ -13,12 +13,14 @@ public class LiveTabs {
 
     public static final RegistryObject<CreativeModeTab> LIVE_TAB = CREATIVE_MODE_TABS.register("live_tab",
             () -> CreativeModeTab.builder()
-                    .icon(() -> Live.VoidSword.get().getDefaultInstance())
+                    .icon(() -> Live.EvernightRequiem.get().getDefaultInstance())
                     .title(Component.translatable("creativetab.live_tab"))
                     .displayItems((parameters, output) -> {
-                        output.accept(Live.VoidSword.get());
-                        output.accept(Live.VoidIngot.get());
+                        output.accept(Live.EvernightRequiem.get());
+                        output.accept(Live.CosmicIngot.get());
                         output.accept(Live.CosmicCell.get());
+                        output.accept(Live.CosmicDust.get());
+                        output.accept(Live.CosmicStick.get());
                     })
                     .build()
     );

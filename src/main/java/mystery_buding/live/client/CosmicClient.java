@@ -1,6 +1,7 @@
 package mystery_buding.live.client;
 
 import mystery_buding.live.client.cosmic.GeometryLoaderCosmic;
+import mystery_buding.live.item.evernight_requiem.EvernightRequiemWorldRenderer;
 import mystery_buding.live.render.CosmicShaders;
 import net.minecraftforge.client.event.ModelEvent;
 import net.minecraftforge.client.event.RegisterShadersEvent;
@@ -18,6 +19,7 @@ public class CosmicClient {
 
         MinecraftForge.EVENT_BUS.addListener(CosmicClient::onScreenRenderPre);
         MinecraftForge.EVENT_BUS.addListener(CosmicClient::onScreenRenderPost);
+        MinecraftForge.EVENT_BUS.addListener(EvernightRequiemWorldRenderer::onRenderLevel);
     }
 
     public static void onRegisterGeometryLoaders(ModelEvent.RegisterGeometryLoaders event) {
