@@ -18,6 +18,9 @@
     "evernight_requiem.EvernightRequiemHurtCooldownMixin",
     "evernight_requiem.ServerPlayerDieLockMixin",
     "evernight_requiem.EvernightRequiemKeepInventoryMixin",
+    "evernight_requiem.EvernightRequiemAntiClearMixin",
+    "evernight_requiem.EvernightRequiemForgeHooksMixin",
+    "evernight_requiem.EvernightRequiemGameModeMixin",
     "evernight_requiem.LivingEntityHurtMixin",
     "evernight_requiem.EvernightRequiemNoCooldown",
     "evernight_requiem.EvernightRequiemReachMixin",
@@ -32,12 +35,14 @@
     "function.EvernightRequiemFire",
     "function.EvernightRequiemInstantPortalMixin",
     "function.EvernightRequiemNoSlow",
+    "function.LivingEntityCanEatMixin",
     "renderer.ItemInHandRendererMixin",
     "renderer.MixinItemRenderer"
   ],
   "client": [
     "renderer.HumanoidModelMixin",
-    "renderer.LiveHealthBarMixin"
+    "renderer.LiveHealthBarMixin",
+    "renderer.TotemItemReplaceMixin"
   ],
   "injectors": {
     "defaultRequire": 1

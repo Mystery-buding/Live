@@ -4,7 +4,6 @@ import mystery_buding.live.effect.LiveEffects;
 import mystery_buding.live.entity.LiveEntities;
 import mystery_buding.live.item.evernight_requiem.recipe.LiveRecipes;
 import mystery_buding.live.barrier.EvernightRequiemAura;
-import mystery_buding.live.item.evernight_requiem.EvernightRequiemNetwork;
 import mystery_buding.live.wish.WishNetwork;
 import net.minecraft.world.item.Item;
 import net.minecraftforge.common.MinecraftForge;
@@ -44,8 +43,8 @@ public class Live {
             mystery_buding.live.client.CosmicClient.init(modEventBus);
         }
 
-        EvernightRequiemNetwork.register();
         WishNetwork.register();
+        mystery_buding.live.item.evernight_requiem.EvernightRequiemNetwork.register();
         mystery_buding.live.stat.StatServer.init();
 
         modEventBus.addListener(this::commonSetup);

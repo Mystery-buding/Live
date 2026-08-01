@@ -135,21 +135,22 @@ Reading Input: D:\MC\MOD\Live\build\libs\live-0.4.0-forge_47.4.20_1.20.1.jar
 Adding input to inheritance map
 Processing entries
 Conflicting propagated mapping for mystery_buding/live/client/cosmic/BakedModelRendererBase/isGui3d()Z from net/minecraft/client/resources/model/BakedModel/isGui3d()Z: isGui3d -> m_7539_
-Conflicting propagated mapping for net/minecraftforge/client/model/BakedModelWrapper/isGui3d()Z from net/minecraft/client/resources/model/BakedModel/isGui3d()Z: isGui3d -> m_7539_
 Conflicting propagated mapping for mystery_buding/live/client/cosmic/BakedModelRendererBase/getOverrides()Lnet/minecraft/client/renderer/block/model/ItemOverrides; from net/minecraft/client/resources/model/BakedModel/getOverrides()Lnet/minecraft/client/renderer/block/model/ItemOverrides;: getOverrides -> m_7343_
-Conflicting propagated mapping for net/minecraftforge/client/model/BakedModelWrapper/getOverrides()Lnet/minecraft/client/renderer/block/model/ItemOverrides; from net/minecraft/client/resources/model/BakedModel/getOverrides()Lnet/minecraft/client/renderer/block/model/ItemOverrides;: getOverrides -> m_7343_
 Conflicting propagated mapping for mystery_buding/live/client/cosmic/BakedModelRendererBase/getQuads(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;)Ljava/util/List; from net/minecraft/client/resources/model/BakedModel/getQuads(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;)Ljava/util/List;: getQuads -> m_213637_
 Conflicting propagated mapping for mystery_buding/live/client/cosmic/BakedModelRendererBase/isCustomRenderer()Z from net/minecraft/client/resources/model/BakedModel/isCustomRenderer()Z: isCustomRenderer -> m_7521_
-Conflicting propagated mapping for net/minecraftforge/client/model/BakedModelWrapper/getQuads(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;)Ljava/util/List; from net/minecraft/client/resources/model/BakedModel/getQuads(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;)Ljava/util/List;: getQuads -> m_213637_
 Conflicting propagated mapping for mystery_buding/live/client/cosmic/BakedModelRendererBase/usesBlockLight()Z from net/minecraft/client/resources/model/BakedModel/usesBlockLight()Z: usesBlockLight -> m_7547_
+Conflicting propagated mapping for mystery_buding/live/client/cosmic/BakedModelRendererBase/getParticleIcon()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite; from net/minecraft/client/resources/model/BakedModel/getParticleIcon()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;: getParticleIcon -> m_6160_
+Conflicting propagated mapping for mystery_buding/live/client/cosmic/BakedModelRendererBase/getTransforms()Lnet/minecraft/client/renderer/block/model/ItemTransforms; from net/minecraft/client/resources/model/BakedModel/getTransforms()Lnet/minecraft/client/renderer/block/model/ItemTransforms;: getTransforms -> m_7442_
+Conflicting propagated mapping for mystery_buding/live/client/cosmic/BakedModelRendererBase/useAmbientOcclusion()Z from net/minecraft/client/resources/model/BakedModel/useAmbientOcclusion()Z: useAmbientOcclusion -> m_7541_
+Conflicting propagated mapping for mystery_buding/live/client/HexagramRenderLayer/render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/Entity;FFFFFF)V from net/minecraft/client/renderer/entity/layers/RenderLayer/render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/Entity;FFFFFF)V: render -> m_6494_
+Conflicting propagated mapping for net/minecraftforge/client/model/BakedModelWrapper/isGui3d()Z from net/minecraft/client/resources/model/BakedModel/isGui3d()Z: isGui3d -> m_7539_
+Conflicting propagated mapping for net/minecraftforge/client/model/BakedModelWrapper/getOverrides()Lnet/minecraft/client/renderer/block/model/ItemOverrides; from net/minecraft/client/resources/model/BakedModel/getOverrides()Lnet/minecraft/client/renderer/block/model/ItemOverrides;: getOverrides -> m_7343_
+Conflicting propagated mapping for net/minecraftforge/client/model/BakedModelWrapper/getQuads(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;)Ljava/util/List; from net/minecraft/client/resources/model/BakedModel/getQuads(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;)Ljava/util/List;: getQuads -> m_213637_
 Conflicting propagated mapping for net/minecraftforge/client/model/BakedModelWrapper/isCustomRenderer()Z from net/minecraft/client/resources/model/BakedModel/isCustomRenderer()Z: isCustomRenderer -> m_7521_
 Conflicting propagated mapping for net/minecraftforge/client/model/BakedModelWrapper/usesBlockLight()Z from net/minecraft/client/resources/model/BakedModel/usesBlockLight()Z: usesBlockLight -> m_7547_
 Conflicting propagated mapping for net/minecraftforge/client/model/BakedModelWrapper/getParticleIcon()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite; from net/minecraft/client/resources/model/BakedModel/getParticleIcon()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;: getParticleIcon -> m_6160_
-Conflicting propagated mapping for mystery_buding/live/client/cosmic/BakedModelRendererBase/getParticleIcon()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite; from net/minecraft/client/resources/model/BakedModel/getParticleIcon()Lnet/minecraft/client/renderer/texture/TextureAtlasSprite;: getParticleIcon -> m_6160_
 Conflicting propagated mapping for net/minecraftforge/client/model/BakedModelWrapper/getTransforms()Lnet/minecraft/client/renderer/block/model/ItemTransforms; from net/minecraft/client/resources/model/BakedModel/getTransforms()Lnet/minecraft/client/renderer/block/model/ItemTransforms;: getTransforms -> m_7442_
-Conflicting propagated mapping for mystery_buding/live/client/cosmic/BakedModelRendererBase/getTransforms()Lnet/minecraft/client/renderer/block/model/ItemTransforms; from net/minecraft/client/resources/model/BakedModel/getTransforms()Lnet/minecraft/client/renderer/block/model/ItemTransforms;: getTransforms -> m_7442_
 Conflicting propagated mapping for net/minecraftforge/client/model/BakedModelWrapper/useAmbientOcclusion()Z from net/minecraft/client/resources/model/BakedModel/useAmbientOcclusion()Z: useAmbientOcclusion -> m_7541_
-Conflicting propagated mapping for mystery_buding/live/client/cosmic/BakedModelRendererBase/useAmbientOcclusion()Z from net/minecraft/client/resources/model/BakedModel/useAmbientOcclusion()Z: useAmbientOcclusion -> m_7541_
 Conflicting propagated mapping for mystery_buding/live/client/itemoutline/FlatItemMaskModel/getQuads(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;)Ljava/util/List; from net/minecraftforge/client/model/BakedModelWrapper/getQuads(Lnet/minecraft/world/level/block/state/BlockState;Lnet/minecraft/core/Direction;Lnet/minecraft/util/RandomSource;)Ljava/util/List;: getQuads -> m_213637_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/EvernightRequiem/getUseAnimation(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/UseAnim; from net/minecraft/world/item/Item/getUseAnimation(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/world/item/UseAnim;: getUseAnimation -> m_6164_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/EvernightRequiem/getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component; from net/minecraft/world/item/Item/getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component;: getName -> m_7626_
@@ -164,26 +165,32 @@ Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/to
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/tooltip/CosmicCell/getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component; from net/minecraft/world/item/Item/getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component;: getName -> m_7626_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/tooltip/CosmicDust/getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component; from net/minecraft/world/item/Item/getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component;: getName -> m_7626_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/tooltip/CosmicStick/getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component; from net/minecraft/world/item/Item/getName(Lnet/minecraft/world/item/ItemStack;)Lnet/minecraft/network/chat/Component;: getName -> m_7626_
-Conflicting propagated mapping for mystery_buding/live/effect/BanHealingEffect/applyEffectTick(Lnet/minecraft/world/entity/LivingEntity;I)V from net/minecraft/world/effect/MobEffect/applyEffectTick(Lnet/minecraft/world/entity/LivingEntity;I)V: applyEffectTick -> m_6742_
-Conflicting propagated mapping for mystery_buding/live/effect/BanHealingEffect/isDurationEffectTick(II)Z from net/minecraft/world/effect/MobEffect/isDurationEffectTick(II)Z: isDurationEffectTick -> m_6584_
+Conflicting propagated mapping for mystery_buding/live/client/RingRenderLayer/render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/Entity;FFFFFF)V from net/minecraft/client/renderer/entity/layers/RenderLayer/render(Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;ILnet/minecraft/world/entity/Entity;FFFFFF)V: render -> m_6494_
 Conflicting propagated mapping for mystery_buding/live/starshower/client/MeteorEntityRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation; from net/minecraft/client/renderer/entity/EntityRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation;: getTextureLocation -> m_5478_
 Conflicting propagated mapping for mystery_buding/live/starshower/client/MeteorEntityRenderer/render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V from net/minecraft/client/renderer/entity/EntityRenderer/render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V: render -> m_7392_
 Conflicting propagated mapping for mystery_buding/live/starshower/client/MeteorImpactSphereRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation; from net/minecraft/client/renderer/entity/EntityRenderer/getTextureLocation(Lnet/minecraft/world/entity/Entity;)Lnet/minecraft/resources/ResourceLocation;: getTextureLocation -> m_5478_
 Conflicting propagated mapping for mystery_buding/live/starshower/client/MeteorImpactSphereRenderer/render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V from net/minecraft/client/renderer/entity/EntityRenderer/render(Lnet/minecraft/world/entity/Entity;FFLcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;I)V: render -> m_7392_
+Conflicting propagated mapping for mystery_buding/live/render/CosmicRenderType/lambda$static$1()V from net/minecraft/client/renderer/RenderStateShard/lambda$static$1()V: lambda$static$1 -> m_110183_
+Conflicting propagated mapping for mystery_buding/live/render/CosmicRenderType/lambda$static$0()V from net/minecraft/client/renderer/RenderStateShard/lambda$static$0()V: lambda$static$0 -> m_110184_
+Conflicting propagated mapping for net/minecraftforge/entity/PartEntity/getAddEntityPacket()Lnet/minecraft/network/protocol/Packet; from net/minecraft/world/entity/Entity/getAddEntityPacket()Lnet/minecraft/network/protocol/Packet;: getAddEntityPacket -> m_5654_
+Conflicting propagated mapping for mystery_buding/live/effect/BanHealingEffect/applyEffectTick(Lnet/minecraft/world/entity/LivingEntity;I)V from net/minecraft/world/effect/MobEffect/applyEffectTick(Lnet/minecraft/world/entity/LivingEntity;I)V: applyEffectTick -> m_6742_
+Conflicting propagated mapping for mystery_buding/live/effect/BanHealingEffect/isDurationEffectTick(II)Z from net/minecraft/world/effect/MobEffect/isDurationEffectTick(II)Z: isDurationEffectTick -> m_6584_
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorEntity/canBeCollidedWith()Z from net/minecraft/world/entity/Entity/canBeCollidedWith()Z: canBeCollidedWith -> m_5829_
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorEntity/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Entity/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: readAdditionalSaveData -> m_7378_
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorEntity/isPickable()Z from net/minecraft/world/entity/Entity/isPickable()Z: isPickable -> m_6087_
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorEntity/tick()V from net/minecraft/world/entity/Entity/tick()V: tick -> m_8119_
+Conflicting propagated mapping for net/minecraft/world/entity/LivingEntity/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V from net/minecraft/world/entity/player/Player/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V: lambda$addAdditionalSaveData$3 -> m_219754_
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorEntity/defineSynchedData()V from net/minecraft/world/entity/Entity/defineSynchedData()V: defineSynchedData -> m_8097_
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorEntity/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Entity/addAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: addAdditionalSaveData -> m_7380_
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorEntity/isPushable()Z from net/minecraft/world/entity/Entity/isPushable()Z: isPushable -> m_6094_
+Conflicting propagated mapping for mystery_buding/live/starshower/MeteorImpactSphereEntity/canBeCollidedWith()Z from net/minecraft/world/entity/Entity/canBeCollidedWith()Z: canBeCollidedWith -> m_5829_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/cosmic_copy/DuplicationRecipe/canCraftInDimensions(II)Z from net/minecraft/world/item/crafting/Recipe/canCraftInDimensions(II)Z: canCraftInDimensions -> m_8004_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/cosmic_copy/DuplicationRecipe/matches(Lnet/minecraft/world/Container;Lnet/minecraft/world/level/Level;)Z from net/minecraft/world/item/crafting/Recipe/matches(Lnet/minecraft/world/Container;Lnet/minecraft/world/level/Level;)Z: matches -> m_5818_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/cosmic_copy/DuplicationRecipe/getRemainingItems(Lnet/minecraft/world/Container;)Lnet/minecraft/core/NonNullList; from net/minecraft/world/item/crafting/Recipe/getRemainingItems(Lnet/minecraft/world/Container;)Lnet/minecraft/core/NonNullList;: getRemainingItems -> m_7457_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/cosmic_copy/DuplicationRecipe/assemble(Lnet/minecraft/world/Container;Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack; from net/minecraft/world/item/crafting/Recipe/assemble(Lnet/minecraft/world/Container;Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack;: assemble -> m_5874_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/cosmic_copy/DuplicationRecipe/getSerializer()Lnet/minecraft/world/item/crafting/RecipeSerializer; from net/minecraft/world/item/crafting/Recipe/getSerializer()Lnet/minecraft/world/item/crafting/RecipeSerializer;: getSerializer -> m_7707_
-Conflicting propagated mapping for mystery_buding/live/starshower/MeteorImpactSphereEntity/canBeCollidedWith()Z from net/minecraft/world/entity/Entity/canBeCollidedWith()Z: canBeCollidedWith -> m_5829_
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorImpactSphereEntity/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V from net/minecraft/world/entity/Entity/readAdditionalSaveData(Lnet/minecraft/nbt/CompoundTag;)V: readAdditionalSaveData -> m_7378_
+Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/EvernightRequiemGiftManager$GiftData/save(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag; from net/minecraft/world/level/saveddata/SavedData/save(Lnet/minecraft/nbt/CompoundTag;)Lnet/minecraft/nbt/CompoundTag;: save -> m_7176_
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorImpactSphereEntity/isPickable()Z from net/minecraft/world/entity/Entity/isPickable()Z: isPickable -> m_6087_
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorImpactSphereEntity/tick()V from net/minecraft/world/entity/Entity/tick()V: tick -> m_8119_
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorImpactSphereEntity/shouldRenderAtSqrDistance(D)Z from net/minecraft/world/entity/Entity/shouldRenderAtSqrDistance(D)Z: shouldRenderAtSqrDistance -> m_6783_
@@ -192,21 +199,17 @@ Conflicting propagated mapping for mystery_buding/live/starshower/MeteorImpactSp
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorImpactSphereEntity/isPushable()Z from net/minecraft/world/entity/Entity/isPushable()Z: isPushable -> m_6094_
 Conflicting propagated mapping for mystery_buding/live/starshower/MeteorImpactSphereEntity/getBoundingBoxForCulling()Lnet/minecraft/world/phys/AABB; from net/minecraft/world/entity/Entity/getBoundingBoxForCulling()Lnet/minecraft/world/phys/AABB;: getBoundingBoxForCulling -> m_6921_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfObsidianRecipe/canCraftInDimensions(II)Z from net/minecraft/world/item/crafting/Recipe/canCraftInDimensions(II)Z: canCraftInDimensions -> m_8004_
-Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfStoneRecipe/canCraftInDimensions(II)Z from net/minecraft/world/item/crafting/Recipe/canCraftInDimensions(II)Z: canCraftInDimensions -> m_8004_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfObsidianRecipe/getResultItem(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack; from net/minecraft/world/item/crafting/CustomRecipe/getResultItem(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack;: getResultItem -> m_8043_
-Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfStoneRecipe/getResultItem(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack; from net/minecraft/world/item/crafting/CustomRecipe/getResultItem(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack;: getResultItem -> m_8043_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfObsidianRecipe/matches(Lnet/minecraft/world/Container;Lnet/minecraft/world/level/Level;)Z from net/minecraft/world/item/crafting/Recipe/matches(Lnet/minecraft/world/Container;Lnet/minecraft/world/level/Level;)Z: matches -> m_5818_
-Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfStoneRecipe/matches(Lnet/minecraft/world/Container;Lnet/minecraft/world/level/Level;)Z from net/minecraft/world/item/crafting/Recipe/matches(Lnet/minecraft/world/Container;Lnet/minecraft/world/level/Level;)Z: matches -> m_5818_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfObsidianRecipe/getRemainingItems(Lnet/minecraft/world/Container;)Lnet/minecraft/core/NonNullList; from net/minecraft/world/item/crafting/Recipe/getRemainingItems(Lnet/minecraft/world/Container;)Lnet/minecraft/core/NonNullList;: getRemainingItems -> m_7457_
-Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfStoneRecipe/getRemainingItems(Lnet/minecraft/world/Container;)Lnet/minecraft/core/NonNullList; from net/minecraft/world/item/crafting/Recipe/getRemainingItems(Lnet/minecraft/world/Container;)Lnet/minecraft/core/NonNullList;: getRemainingItems -> m_7457_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfObsidianRecipe/assemble(Lnet/minecraft/world/Container;Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack; from net/minecraft/world/item/crafting/Recipe/assemble(Lnet/minecraft/world/Container;Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack;: assemble -> m_5874_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfObsidianRecipe/getSerializer()Lnet/minecraft/world/item/crafting/RecipeSerializer; from net/minecraft/world/item/crafting/Recipe/getSerializer()Lnet/minecraft/world/item/crafting/RecipeSerializer;: getSerializer -> m_7707_
+Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfStoneRecipe/canCraftInDimensions(II)Z from net/minecraft/world/item/crafting/Recipe/canCraftInDimensions(II)Z: canCraftInDimensions -> m_8004_
+Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfStoneRecipe/getResultItem(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack; from net/minecraft/world/item/crafting/CustomRecipe/getResultItem(Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack;: getResultItem -> m_8043_
+Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfStoneRecipe/matches(Lnet/minecraft/world/Container;Lnet/minecraft/world/level/Level;)Z from net/minecraft/world/item/crafting/Recipe/matches(Lnet/minecraft/world/Container;Lnet/minecraft/world/level/Level;)Z: matches -> m_5818_
+Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfStoneRecipe/getRemainingItems(Lnet/minecraft/world/Container;)Lnet/minecraft/core/NonNullList; from net/minecraft/world/item/crafting/Recipe/getRemainingItems(Lnet/minecraft/world/Container;)Lnet/minecraft/core/NonNullList;: getRemainingItems -> m_7457_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfStoneRecipe/assemble(Lnet/minecraft/world/Container;Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack; from net/minecraft/world/item/crafting/Recipe/assemble(Lnet/minecraft/world/Container;Lnet/minecraft/core/RegistryAccess;)Lnet/minecraft/world/item/ItemStack;: assemble -> m_5874_
 Conflicting propagated mapping for mystery_buding/live/item/evernight_requiem/recipe/InfStoneRecipe/getSerializer()Lnet/minecraft/world/item/crafting/RecipeSerializer; from net/minecraft/world/item/crafting/Recipe/getSerializer()Lnet/minecraft/world/item/crafting/RecipeSerializer;: getSerializer -> m_7707_
-Conflicting propagated mapping for net/minecraftforge/entity/PartEntity/getAddEntityPacket()Lnet/minecraft/network/protocol/Packet; from net/minecraft/world/entity/Entity/getAddEntityPacket()Lnet/minecraft/network/protocol/Packet;: getAddEntityPacket -> m_5654_
-Conflicting propagated mapping for net/minecraft/world/entity/LivingEntity/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V from net/minecraft/world/entity/player/Player/lambda$addAdditionalSaveData$3(Lnet/minecraft/nbt/CompoundTag;Lnet/minecraft/nbt/Tag;)V: lambda$addAdditionalSaveData$3 -> m_219754_
-Conflicting propagated mapping for mystery_buding/live/render/CosmicRenderType/lambda$static$1()V from net/minecraft/client/renderer/RenderStateShard/lambda$static$1()V: lambda$static$1 -> m_110183_
-Conflicting propagated mapping for mystery_buding/live/render/CosmicRenderType/lambda$static$0()V from net/minecraft/client/renderer/RenderStateShard/lambda$static$0()V: lambda$static$0 -> m_110184_
 Conflicting propagated mapping for net/minecraftforge/client/model/SimpleModelState/isUvLocked()Z from net/minecraft/client/resources/model/ModelState/isUvLocked()Z: isUvLocked -> m_7538_
 Conflicting propagated mapping for net/minecraftforge/client/model/SimpleModelState/getRotation()Lcom/mojang/math/Transformation; from net/minecraft/client/resources/model/ModelState/getRotation()Lcom/mojang/math/Transformation;: getRotation -> m_6189_
 Adding extras
@@ -294,7 +297,6 @@ Writing Output: D:\MC\MOD\Live\build\reobfJar\output.jar
   assets/live/textures/shader/cosmic_8.png.mcmeta
   assets/live/textures/shader/cosmic_9.png
   assets/live/textures/shader/cosmic_9.png.mcmeta
-  assets/live/textures/shader/ring_white.png
   assets/minecraft/
   assets/minecraft/atlases/
   assets/minecraft/atlases/blocks.json
@@ -342,14 +344,24 @@ Writing Output: D:\MC\MOD\Live\build\reobfJar\output.jar
   mystery_buding/live/client/
   mystery_buding/live/client/AuraKeyBindings.class
   mystery_buding/live/client/ClientInputHandler.class
+  mystery_buding/live/client/ClientModEvents.class
   mystery_buding/live/client/CosmicClient.class
+  mystery_buding/live/client/EvernightRequiemClientTotem.class
+  mystery_buding/live/client/FovFixer.class
+  mystery_buding/live/client/HexagramRenderLayer.class
   mystery_buding/live/client/LiveEntityRenderers.class
+  mystery_buding/live/client/RingRenderLayer.class
+  mystery_buding/live/client/RingWorldRenderer.class
   mystery_buding/live/client/compat/
   mystery_buding/live/client/compat/oculus/
   mystery_buding/live/client/compat/oculus/CosmicItemLateRenderQueue$Entry.class
   mystery_buding/live/client/compat/oculus/CosmicItemLateRenderQueue.class
+  mystery_buding/live/client/compat/oculus/HexagramLateRenderQueue$Entry.class
+  mystery_buding/live/client/compat/oculus/HexagramLateRenderQueue.class
   mystery_buding/live/client/compat/oculus/ItemShaderModCompat.class
   mystery_buding/live/client/compat/oculus/LateShaderLayerState.class
+  mystery_buding/live/client/compat/oculus/RingLateRenderQueue$Entry.class
+  mystery_buding/live/client/compat/oculus/RingLateRenderQueue.class
   mystery_buding/live/client/cosmic/
   mystery_buding/live/client/cosmic/BakedModelCosmic.class
   mystery_buding/live/client/cosmic/BakedModelRendererBase.class
@@ -409,9 +421,11 @@ Writing Output: D:\MC\MOD\Live\build\reobfJar\output.jar
   mystery_buding/live/item/evernight_requiem/
   mystery_buding/live/item/evernight_requiem/EvernightRequiem.class
   mystery_buding/live/item/evernight_requiem/EvernightRequiemClientEvents.class
+  mystery_buding/live/item/evernight_requiem/EvernightRequiemCommand.class
+  mystery_buding/live/item/evernight_requiem/EvernightRequiemGiftManager$GiftData.class
+  mystery_buding/live/item/evernight_requiem/EvernightRequiemGiftManager.class
   mystery_buding/live/item/evernight_requiem/EvernightRequiemNetwork.class
-  mystery_buding/live/item/evernight_requiem/EvernightRequiemPropelPacket.class
-  mystery_buding/live/item/evernight_requiem/EvernightRequiemWorldRenderer.class
+  mystery_buding/live/item/evernight_requiem/EvernightRequiemTotemPacket.class
   mystery_buding/live/item/evernight_requiem/cosmic_copy/
   mystery_buding/live/item/evernight_requiem/cosmic_copy/DuplicationRecipe.class
   mystery_buding/live/item/evernight_requiem/recipe/
@@ -444,6 +458,7 @@ Writing Output: D:\MC\MOD\Live\build\reobfJar\output.jar
   mystery_buding/live/mixin/evernight_requiem/
   mystery_buding/live/mixin/evernight_requiem/AddSourceToGenericAttackMixin.class
   mystery_buding/live/mixin/evernight_requiem/EntityRemovalAccessor.class
+  mystery_buding/live/mixin/evernight_requiem/EvernightRequiemAntiClearMixin.class
   mystery_buding/live/mixin/evernight_requiem/EvernightRequiemAntiKickMixin.class
   mystery_buding/live/mixin/evernight_requiem/EvernightRequiemAttackStrengthMixin.class
   mystery_buding/live/mixin/evernight_requiem/EvernightRequiemBypassAbsorptionMixin.class
@@ -451,6 +466,8 @@ Writing Output: D:\MC\MOD\Live\build\reobfJar\output.jar
   mystery_buding/live/mixin/evernight_requiem/EvernightRequiemBypassShieldMixin.class
   mystery_buding/live/mixin/evernight_requiem/EvernightRequiemBypassTotemMixin.class
   mystery_buding/live/mixin/evernight_requiem/EvernightRequiemDeathScreenMixin.class
+  mystery_buding/live/mixin/evernight_requiem/EvernightRequiemForgeHooksMixin.class
+  mystery_buding/live/mixin/evernight_requiem/EvernightRequiemGameModeMixin.class
   mystery_buding/live/mixin/evernight_requiem/EvernightRequiemHurtCooldownMixin.class
   mystery_buding/live/mixin/evernight_requiem/EvernightRequiemKeepInventoryMixin.class
   mystery_buding/live/mixin/evernight_requiem/EvernightRequiemNoCooldown.class
@@ -467,11 +484,13 @@ Writing Output: D:\MC\MOD\Live\build\reobfJar\output.jar
   mystery_buding/live/mixin/function/EvernightRequiemFire.class
   mystery_buding/live/mixin/function/EvernightRequiemInstantPortalMixin.class
   mystery_buding/live/mixin/function/EvernightRequiemNoSlow.class
+  mystery_buding/live/mixin/function/LivingEntityCanEatMixin.class
   mystery_buding/live/mixin/renderer/
   mystery_buding/live/mixin/renderer/HumanoidModelMixin.class
   mystery_buding/live/mixin/renderer/ItemInHandRendererMixin.class
   mystery_buding/live/mixin/renderer/LiveHealthBarMixin.class
   mystery_buding/live/mixin/renderer/MixinItemRenderer.class
+  mystery_buding/live/mixin/renderer/TotemItemReplaceMixin.class
   mystery_buding/live/network/
   mystery_buding/live/network/AuraNetworking.class
   mystery_buding/live/render/

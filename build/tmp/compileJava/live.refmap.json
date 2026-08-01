@@ -22,6 +22,9 @@
     "mystery_buding/live/mixin/evernight_requiem/EvernightRequiemBypassInvulMixin": {
       "isInvulnerableTo": "Lnet/minecraft/world/entity/Entity;m_6673_(Lnet/minecraft/world/damagesource/DamageSource;)Z"
     },
+    "mystery_buding/live/mixin/function/LivingEntityCanEatMixin": {
+      "canEat(Z)Z": "Lnet/minecraft/world/entity/player/Player;m_36391_(Z)Z"
+    },
     "mystery_buding/live/mixin/evernight_requiem/AddSourceToGenericAttackMixin": {
       "die": "Lnet/minecraft/world/entity/LivingEntity;m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V",
       "hurt": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
@@ -42,12 +45,21 @@
       "renderLevel": "Lnet/minecraft/client/renderer/GameRenderer;m_109089_(FJLcom/mojang/blaze3d/vertex/PoseStack;)V",
       "Lnet/minecraft/client/renderer/GameRenderer;renderHand:Z": "Lnet/minecraft/client/renderer/GameRenderer;f_109070_:Z"
     },
+    "mystery_buding/live/mixin/renderer/TotemItemReplaceMixin": {
+      "displayItemActivation": "Lnet/minecraft/client/renderer/GameRenderer;m_109113_(Lnet/minecraft/world/item/ItemStack;)V"
+    },
     "mystery_buding/live/mixin/evernight_requiem/LivingEntityDieInvoker": {
       "die": "m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V",
       "dropAllDeathLoot": "m_6668_(Lnet/minecraft/world/damagesource/DamageSource;)V"
     },
+    "mystery_buding/live/mixin/evernight_requiem/EvernightRequiemAntiClearMixin": {
+      "clearContent": "Lnet/minecraft/world/entity/player/Inventory;m_6211_()V"
+    },
     "mystery_buding/live/mixin/evernight_requiem/ServerPlayerDieLockMixin": {
       "die": "Lnet/minecraft/server/level/ServerPlayer;m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V"
+    },
+    "mystery_buding/live/mixin/evernight_requiem/EvernightRequiemGameModeMixin": {
+      "getGameModeForPlayer": "Lnet/minecraft/server/level/ServerPlayerGameMode;m_9290_()Lnet/minecraft/world/level/GameType;"
     },
     "mystery_buding/live/mixin/evernight_requiem/EvernightRequiemNoCooldown": {
       "getCooldownPercent(Lnet/minecraft/world/item/Item;F)F": "Lnet/minecraft/world/item/ItemCooldowns;m_41521_(Lnet/minecraft/world/item/Item;F)F",
@@ -132,6 +144,9 @@
       "mystery_buding/live/mixin/evernight_requiem/EvernightRequiemBypassInvulMixin": {
         "isInvulnerableTo": "Lnet/minecraft/world/entity/Entity;m_6673_(Lnet/minecraft/world/damagesource/DamageSource;)Z"
       },
+      "mystery_buding/live/mixin/function/LivingEntityCanEatMixin": {
+        "canEat(Z)Z": "Lnet/minecraft/world/entity/player/Player;m_36391_(Z)Z"
+      },
       "mystery_buding/live/mixin/evernight_requiem/AddSourceToGenericAttackMixin": {
         "die": "Lnet/minecraft/world/entity/LivingEntity;m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V",
         "hurt": "Lnet/minecraft/world/entity/LivingEntity;m_6469_(Lnet/minecraft/world/damagesource/DamageSource;F)Z"
@@ -152,12 +167,21 @@
         "renderLevel": "Lnet/minecraft/client/renderer/GameRenderer;m_109089_(FJLcom/mojang/blaze3d/vertex/PoseStack;)V",
         "Lnet/minecraft/client/renderer/GameRenderer;renderHand:Z": "Lnet/minecraft/client/renderer/GameRenderer;f_109070_:Z"
       },
+      "mystery_buding/live/mixin/renderer/TotemItemReplaceMixin": {
+        "displayItemActivation": "Lnet/minecraft/client/renderer/GameRenderer;m_109113_(Lnet/minecraft/world/item/ItemStack;)V"
+      },
       "mystery_buding/live/mixin/evernight_requiem/LivingEntityDieInvoker": {
         "die": "m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V",
         "dropAllDeathLoot": "m_6668_(Lnet/minecraft/world/damagesource/DamageSource;)V"
       },
+      "mystery_buding/live/mixin/evernight_requiem/EvernightRequiemAntiClearMixin": {
+        "clearContent": "Lnet/minecraft/world/entity/player/Inventory;m_6211_()V"
+      },
       "mystery_buding/live/mixin/evernight_requiem/ServerPlayerDieLockMixin": {
         "die": "Lnet/minecraft/server/level/ServerPlayer;m_6667_(Lnet/minecraft/world/damagesource/DamageSource;)V"
+      },
+      "mystery_buding/live/mixin/evernight_requiem/EvernightRequiemGameModeMixin": {
+        "getGameModeForPlayer": "Lnet/minecraft/server/level/ServerPlayerGameMode;m_9290_()Lnet/minecraft/world/level/GameType;"
       },
       "mystery_buding/live/mixin/evernight_requiem/EvernightRequiemNoCooldown": {
         "getCooldownPercent(Lnet/minecraft/world/item/Item;F)F": "Lnet/minecraft/world/item/ItemCooldowns;m_41521_(Lnet/minecraft/world/item/Item;F)F",

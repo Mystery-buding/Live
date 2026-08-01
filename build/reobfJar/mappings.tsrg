@@ -9658,8 +9658,15 @@ mystery_buding/live/mixin/entity/speed/AttributeInstanceGuardMixin mystery_budin
 	getAttribute ()Lnet/minecraft/world/entity/ai/attributes/Attribute; m_22099_
 	getBaseValue ()D m_22115_
 	getModifier (Ljava/util/UUID;)Lnet/minecraft/world/entity/ai/attributes/AttributeModifier; m_22111_
+mystery_buding/live/mixin/evernight_requiem/EvernightRequiemAntiClearMixin mystery_buding/live/mixin/evernight_requiem/EvernightRequiemAntiClearMixin
+	player f_35978_
+	getContainerSize ()I m_6643_
+	getItem (I)Lnet/minecraft/world/item/ItemStack; m_8020_
+	setItem (ILnet/minecraft/world/item/ItemStack;)V m_6836_
 mystery_buding/live/mixin/evernight_requiem/EvernightRequiemBypassInvulMixin mystery_buding/live/mixin/evernight_requiem/EvernightRequiemBypassInvulMixin
 	invulnerableTime f_19802_
+mystery_buding/live/mixin/evernight_requiem/EvernightRequiemGameModeMixin mystery_buding/live/mixin/evernight_requiem/EvernightRequiemGameModeMixin
+	player f_9245_
 mystery_buding/live/mixin/evernight_requiem/EvernightRequiemUltimateAttackMixin mystery_buding/live/mixin/evernight_requiem/EvernightRequiemUltimateAttackMixin
 	player f_9743_
 mystery_buding/live/mixin/function/EvernightRequiemFire mystery_buding/live/mixin/function/EvernightRequiemFire

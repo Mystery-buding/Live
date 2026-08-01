@@ -41,25 +41,25 @@ public abstract class EvernightRequiemUltimateAttackMixin {
     @Inject(method = "handleInteract", at = @At("HEAD"), cancellable = true)
     private void live$handleInteract(ServerboundInteractPacket packet, CallbackInfo ci) {
         boolean holding = isHoldingRequiem();
-        Entity target = packet.getTarget(this.player.serverLevel());
-        System.out.println("[UltAtk] handleInteract: holding=" + holding
-                + " target=" + (target == null ? "null" : target.getClass().getSimpleName() + "/" + target.getId())
-                + " deadOrDying=" + (target instanceof LivingEntity l && l.isDeadOrDying()));
         if (!holding) return;
 
+        Entity target = packet.getTarget(this.player.serverLevel());
         if (target instanceof LivingEntity living && !living.isDeadOrDying()) {
             ci.cancel(); // 抢在领地/反作弊插件前拦截，没收后续所有事件
             executeDoomedExecution(living);
         }
     }
 
-    // 【方式二：绕过反作弊 —— 拦截“空挥”动作数据包】
+    // 【方式二：绕过反作弊 —— 拦截"空挥"动作数据包】
     // 很多插件只防 Interact(交互)，不管 Animate(动画)。我们直接在服务端打出射线。
+    // 注意：右键格挡时玩家也会挥动手臂，必须排除"正在使用物品"的状态，否则右键格挡会误杀前方生物。
     @Inject(method = "handleAnimate", at = @At("HEAD"))
     private void live$handleAnimate(ServerboundSwingPacket packet, CallbackInfo ci) {
         boolean holding = isHoldingRequiem();
-        System.out.println("[UltAtk] handleAnimate: holding=" + holding);
         if (!holding) return;
+
+        // 右键格挡中（正在使用物品）→ 只保留格挡动作，不执行秒杀
+        if (this.player.isUsingItem()) return;
 
         // 服务端强制射线检测（距离 6 格，可穿透部分方块限制）
         Vec3 eye = this.player.getEyePosition();

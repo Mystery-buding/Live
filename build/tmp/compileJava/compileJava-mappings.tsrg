@@ -1,4 +1,6 @@
+mystery_buding/live/mixin/evernight_requiem/EvernightRequiemAntiClearMixin player f_35978_
 mystery_buding/live/mixin/evernight_requiem/EvernightRequiemBypassInvulMixin invulnerableTime f_19802_
+mystery_buding/live/mixin/evernight_requiem/EvernightRequiemGameModeMixin player f_9245_
 mystery_buding/live/mixin/evernight_requiem/EvernightRequiemUltimateAttackMixin player f_9743_
 mystery_buding/live/mixin/function/EvernightRequiemFire litTime f_58316_
 mystery_buding/live/mixin/function/EvernightRequiemFire litDuration f_58317_
@@ -9,4 +11,7 @@ mystery_buding/live/mixin/renderer/HumanoidModelMixin leftArm f_102812_
 mystery_buding/live/mixin/entity/speed/AttributeInstanceGuardMixin getModifier (Ljava/util/UUID;)Lnet/minecraft/world/entity/ai/attributes/AttributeModifier; m_22111_
 mystery_buding/live/mixin/entity/speed/AttributeInstanceGuardMixin getBaseValue ()D m_22115_
 mystery_buding/live/mixin/entity/speed/AttributeInstanceGuardMixin getAttribute ()Lnet/minecraft/world/entity/ai/attributes/Attribute; m_22099_
+mystery_buding/live/mixin/evernight_requiem/EvernightRequiemAntiClearMixin getItem (I)Lnet/minecraft/world/item/ItemStack; m_8020_
+mystery_buding/live/mixin/evernight_requiem/EvernightRequiemAntiClearMixin setItem (ILnet/minecraft/world/item/ItemStack;)V m_6836_
+mystery_buding/live/mixin/evernight_requiem/EvernightRequiemAntiClearMixin getContainerSize ()I m_6643_
 mystery_buding/live/mixin/renderer/ItemInHandRendererMixin renderPlayerArm (Lcom/mojang/blaze3d/vertex/PoseStack;Lnet/minecraft/client/renderer/MultiBufferSource;IFFLnet/minecraft/world/entity/HumanoidArm;)V m_109346_
